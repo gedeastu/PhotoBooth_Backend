@@ -279,6 +279,23 @@
             border-color: {{ app_config('primary_color') }} !important;
         }
 
+        .layout-section{
+            padding-top:11rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            width:100%;
+        }
+
+        .isActiveNavbar{
+            color: white;
+            background: linear-gradient(to left, #06b6d4, #3b82f6);
+        }
+        .isActiveNavbar .menu-link div{
+            color: white;
+        }
+        .isActiveNavbar .menu-link i{
+            color: white;
+        }
         /*# sourceMappingURL=style-2024-11-11-08-03-47-483_button.css.map */
     </style>
 </head>
@@ -293,11 +310,11 @@
         <div class="layout-container">
 
             <!-- Menu -->
-            @include('layouts.sidebar')
+            {{-- @include('layouts.sidebar') --}}
             <!-- / Menu -->
 
             <!-- Layout container -->
-            <div class="layout-page">
+            <div class="layout-section">
 
                 <!-- Navbar -->
                 @include('layouts.navbar')
@@ -307,7 +324,7 @@
                 <div class="content-wrapper">
 
                     <!-- Content -->
-                    <div class="container-xxl flex-grow-1 container-p-y">
+                    <div class="flex-grow-1">
                         @yield('content')
                     </div>
                     <!-- / Content -->

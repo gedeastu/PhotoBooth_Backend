@@ -13,7 +13,7 @@ if (!function_exists('isActiveMenuItem')) {
      */
     function isActiveMenuItem($route)
     {
-        return request()->routeIs($route . '*') ? 'active' : '';
+        return request()->routeIs($route . '*') ? 'isActiveNavbar' : '';
     }
 }
 

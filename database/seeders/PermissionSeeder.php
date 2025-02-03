@@ -27,6 +27,8 @@ class PermissionSeeder extends Seeder
             'role.list',
             'role.manage',
             'config.manage',
+            'event_management.list',
+            'event_management.manage',
         ];
 
         foreach ($permissions as $permission) {
