@@ -26,7 +26,7 @@
             <table class="table" id="ships-table">
                 <thead class="border-top">
                     <tr>
-                        <th></th>
+                        <th>No</th>
                         <th>Ship Name</th>
                         <th>Ship Type</th>
                         <th>Status</th>
@@ -138,7 +138,7 @@
             let action = routeUpdate.replace(`:${routeParam}`, id);
             var url = routeEdit.replace(`:${routeParam}`, id);
             let modal = $('#modal-add');
-
+            console.log(url)
             modal.find(".modal-title").html(EditTitle);
             modal.find('form').attr('action', action);
             modal.find('input[name="_method"]').val("PUT");
@@ -151,6 +151,7 @@
                 url: url,
                 success: function(response) {
                     insertEditValue(response, modal);
+                    console.log(response)
                 }
             });
         }

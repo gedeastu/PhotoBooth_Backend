@@ -1,5 +1,6 @@
 <?php
   
+use App\Http\Controllers\EventManagementController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
   
@@ -48,6 +49,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/ships/list', [ShipController::class, 'list'])->name('ships.list');
     Route::post('/ships/{ship}/update-status', [ShipController::class, 'update_status'])->name('ships.update-status');
     Route::resource('ships', ShipController::class);
+
+    Route::get('/event_management/list',[EventManagementController::class,'list'])->name('event_management.list');
+    Route::post('/event_management/{event_management}/update-status',[EventManagementController::class, 'update_status'])->name('event_management.update-status');
+    Route::resource('event_management',EventManagementController::class);
 
     //branches
     Route::get('/branches/list', [BranchController::class, 'list'])->name('branches.list');
