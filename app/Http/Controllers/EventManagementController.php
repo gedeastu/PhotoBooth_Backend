@@ -4,20 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EventManagementRequest;
 use App\Models\EventManagement;
+use App\Models\Vouchers;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\Response;
 use Exception;
+use Str;
 
 class EventManagementController extends Controller
 {
     public function index()
     {
+        
         return view('event_management.index');
     }
 
     public function list(){
         $event = new EventManagement;
-
         if(request()->has('status')){
             $event = $event->where('status', request()->status);
         }
@@ -41,8 +43,8 @@ class EventManagementController extends Controller
             ->editColumn('tema_photobooth', function ($event_management) {
                 if ($event_management->tema_photobooth) {
                     return '<a href="#" class="view-image mx-auto"  data-image-url="' . asset('storage' . $event_management->tema_photobooth) . '" data-bs-toggle="modal" data-bs-target="#imageModal">
-                    <i class="tf-icons ti ti-link"></i>
-                    Link Tema
+                        <i class="tf-icons ti ti-link"></i>
+                        Link Tema
                     </a>';   # code...
                 }else{
                     return '<span class="badge rounded-pill bg-label-success">No Theme</span>';
@@ -57,10 +59,13 @@ class EventManagementController extends Controller
                     $btn = "<div class='d-flex justfiy-content-center'>
                         <a data-bs-toggle='modal' data-id='{$row->id_event}' class='cursor-pointer mx-1 text-primary'>
                             <i class='tf-icons ti ti-file-text'></i>
-                            
                         </a>
                         <a data-bs-toggle='modal' data-id='{$row->id_event}' onclick=edit($(this)) class='cursor-pointer mx-1 text-warning'>
                             <i class='tf-icons ti ti-edit'></i>
+                        </a>
+                        <a data-bs-toggle='modal' data-id='{$row->id_event}' onclick=showURL($(this))  class='cursor-pointer mx-1'>
+                            <i class='tf-icons ti ti-grid-pattern'>
+                            </i>
                         </a>
                         <a title='Activate' data-url='{$url}' data-function='afterUpdateStatus' class='update-status cursor-pointer mx-1  text-{$color}'>
                             <i class='tf-icons ti {$icon}'></i>
@@ -72,26 +77,69 @@ class EventManagementController extends Controller
             ->make(true);
     }
 
-    public function store(EventManagementRequest $request)
-    {
+    // public function store(EventManagementRequest $request)
+    // {
+    //     try {
+    //         DB::beginTransaction();
+    //         if ($request->hasFile('tema_photobooth')) {
+    //             $filePath = $request->file('tema_photobooth')->store('themes', 'public');
+    //             $request->merge(['tema_photobooth' => $filePath]);
+    //         }
+
+    //         $event = EventManagement::create($request->all());
+    //         if ($event->kouta_voucher > 0) {
+    //             for ($i = 0; $i < $event->kouta_voucher; $i++) {
+    //                 $voucherCode = strtoupper(uniqid());
+    //                 Vouchers::create([
+    //                     'id_voucher' => (string) Str::uuid(),
+    //                     'kode_voucher' => $voucherCode,
+    //                     'id_event' => $event->id_event, 
+    //                     'nama_event' => $event->nama_event,
+    //                     'status' => true,
+    //                 ]);
+    //             }
+    //         }
+
+    //         DB::commit();
+    //         return Response::success(null, 'Data successfully created!');
+    //     } catch (\Throwable $th) {
+    //         DB::rollBack();
+    //         return Response::errorCatch($th);
+    //     }
+    // }
+
+    public function store(EventManagementRequest $request){
         try {
             DB::beginTransaction();
+
             if ($request->hasFile('tema_photobooth')) {
                 $filePath = $request->file('tema_photobooth')->store('themes', 'public');
                 $request->merge(['tema_photobooth' => $filePath]);
             }
+            
 
             $event = EventManagement::create($request->all());
-            $data = [
-                'table'=>'#event-table'
-            ];
+
+            if ($event->kouta_voucher > 0) {
+                for ($i = 0; $i < $event->kouta_voucher; $i++) {
+                    $voucherCode = strtoupper(bin2hex(random_bytes(4)));
+                    Vouchers::create([
+                        'id_voucher' => (string) Str::uuid(), 
+                        'kode_voucher' => $voucherCode,
+                        'id_event' => $event->id_event, 
+                        'status' => true,
+                    ]);
+                }
+            }
+
             DB::commit();
-            return Response::success($data, 'Data successfully created!');
-        } catch (\Throwable $th) {
+            return Response::success(null, 'Data successfully created and vouchers generated!');
+        } catch (Exception $e) {
             DB::rollBack();
-            return Response::errorCatch($th);
+            return Response::errorCatch($e);
         }
     }
+
 
     public function update(EventManagementRequest $request,EventManagement $event_management){
         try {
@@ -103,20 +151,32 @@ class EventManagementController extends Controller
                 $request->merge(['tema_photobooth' => $event_management->tema_photobooth]);
             }
             $event_management->update($request->all());
+            $currentVoucherCount = Vouchers::where('id_event',$event_management->id_event)->count();
+            if ($event_management->kouta_voucher > $currentVoucherCount) {
+                for ($i=$currentVoucherCount; $i < $event_management->kouta_voucher; $i++) { 
+                    $voucherCode = strtoupper(bin2hex(random_bytes(4)));
+                    Vouchers::create([
+                        'id_voucher' => (string) Str::uuid(), 
+                        'kode_voucher' => $voucherCode,
+                        'id_event' => $event_management->id_event, 
+                        'status' => true,
+                    ]);
+                }
+            }else if ($event_management->kouta_voucher < $currentVoucherCount) {
+                $excessVouchers = Vouchers::where('id_event',$event_management->id_event)->orderBy('created_at','desc')->skip($event_management->kouta_voucher)->take(PHP_INT_MAX)->get();
+                foreach ($excessVouchers as $voucher) {
+                    $voucher->delete();
+                }
+            }
 
             DB::commit();
-            $data = [
-                'table'=>'#event-table'
-            ];
+            return Response::success(null, 'Data successfully updated!');
 
-            return Response::success($data, 'Data successfully updated!');
         } catch (\Throwable $th) {
             DB::rollBack();
             return Response::errorCatch($th);
         }
     }
-
-
 
     public function edit(EventManagement $event_management)
     {

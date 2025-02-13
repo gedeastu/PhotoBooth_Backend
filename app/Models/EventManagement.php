@@ -12,9 +12,14 @@ class EventManagement extends Model
     protected $fillable = [
         'nama_event',
         'kouta_voucher',
-        'tema_photobooth'
+        'tema_photobooth',
     ];
     protected $primaryKey = 'id_event';
 
     protected $keyType = 'string';
+
+    public function themes()
+    {
+        return $this->belongsTo(Themes::class, 'id_theme', 'id_theme');
+    }
 }

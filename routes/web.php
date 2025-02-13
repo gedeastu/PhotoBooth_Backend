@@ -1,6 +1,7 @@
 <?php
   
 use App\Http\Controllers\EventManagementController;
+use App\Http\Controllers\ThemesController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
   
@@ -53,6 +54,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/event_management/list',[EventManagementController::class,'list'])->name('event_management.list');
     Route::post('/event_management/{event_management}/update-status',[EventManagementController::class, 'update_status'])->name('event_management.update-status');
     Route::resource('event_management',EventManagementController::class);
+
+    Route::get('/master-theme/list',[ThemesController::class,'list'])->name('master-theme.list');
+    Route::post('/master-theme/{master_theme}/update-status',[ThemesController::class, 'update_status'])->name('master-theme.update-status');
+    Route::resource('master-theme',ThemesController::class);
 
     //branches
     Route::get('/branches/list', [BranchController::class, 'list'])->name('branches.list');
