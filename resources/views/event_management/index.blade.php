@@ -1,7 +1,16 @@
 @extends('layouts.app')
 
 @section('page-style')
-    <style></style>
+    <style>
+        .page-link.active, .active > .page-link{
+            background-color: #FF5412 !important;
+        }
+
+        .page-item.active .page-link, .page-item.active .page-link:hover{
+            border-color: #FF5412 !important;
+            background-color: transparent;
+        }
+    </style>
 @endsection
 
 @section('meta-header')
@@ -9,11 +18,11 @@
 @endsection
 
 @section('content')
-    <div class="mb-4 mt-8 d-flex flex-row justify-content-between align-items-center">
-        <div class="col-md-10 col-12">
+    <div class="mb-4 mt-0 d-flex flex-row justify-content-between align-items-center">
+        <div class="col">
             <h4 class="fw-bold mb-0">Event Management</h4>
         </div>
-        <div class="text-end" style="width: 7rem;">
+        <div class="text-end" style="width: 7rem; margin-right: 0.5rem;">
             <button class="btn btn-primary btn-icon d-flex flex-row gap-2" data-bs-toggle="modal" data-bs-target="#modal-add" style="width: 100%;"><i class="tf-icons ti ti-plus"></i><span>Event</span></button>
         </div>
         <div class=" text-end">
