@@ -67,7 +67,7 @@
     </div>
 </div>
 
-<!-- Modal -->
+<!-- Photo Modal -->
 <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -77,6 +77,25 @@
             </div>
             <div class="modal-body">
                 <img id="modalImage" src="" alt="Tema PhotoBooth" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-url" tabindex="-1" aria-labelledby="photoboothURL" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="photoboothURL">URL PhotoBooth</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="url_photobooth" name="url_photobooth"
+                placeholder="5" class="form-control"/>
+                <a id="modal-go-to-page" class="btn btn-primary mt-5 ml-0">Go to Page</a>
+                <button class="btn btn-secondary mt-5" onclick="copyURL()">
+                    Copy Link
+                </button>
             </div>
         </div>
     </div>

@@ -458,10 +458,10 @@
                         <div data-i18n="Event Management">Event Management</div>
                     </a>
                 </li>
-                <li class="menu-item {{ isActiveMenuItem('light-houses') }} btn">
-                    <a href="/light-houses" class="menu-link btn d-flex flex-row align-items-center">
+                <li class="menu-item {{ isActiveMenuItem('master-theme') }} btn">
+                    <a href="/master-theme" class="menu-link btn d-flex flex-row align-items-center">
                         <i class="menu-icon ti ti-category-plus"></i>
-                        <div data-i18n="Light Houses (Page)">Light Houses (Page)</div>
+                        <div data-i18n="Master Theme">Master Theme</div>
                     </a>
                 </li>
             </ul>

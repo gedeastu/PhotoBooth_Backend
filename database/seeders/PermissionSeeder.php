@@ -27,6 +27,8 @@ class PermissionSeeder extends Seeder
             'role.list',
             'role.manage',
             'config.manage',
+            'master-theme.manage',
+            'master-theme.list',
             'event_management.list',
             'event_management.manage',
         ];

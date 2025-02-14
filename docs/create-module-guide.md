@@ -1,7 +1,7 @@
 # Guide for Creating a New Module
 
 1. **Copy the Necessary Files**  
-   Copy one of the existing **controllers, requests, models, migrations, and views folders**. Additionally, add the necessary permissions in the `PermissionSeeder`.
+   Copy one of the existing **controllers, requests, models, migrations, and views folders**. Dont forget to add the list and manage permissions in the `PermissionSeeder`.
 
 2. **Use VS Code Search Function to Change Values**  
    Use the search and replace function in VS Code to change all the values in the copied files. Ensure that case sensitivity is enabled.

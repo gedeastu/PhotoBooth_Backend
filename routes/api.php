@@ -1,0 +1,14 @@
+<?php
+
+use App\Http\Controllers\Api\VoucherApiController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+Route::apiResource('event_management_api', App\Http\Controllers\Api\EventManagementApiController::class);
+
+Route::apiResource('voucher_api',VoucherApiController::class);
+Route::put('voucher_api/{id_event}/update_status',[VoucherApiController::class,'update_status']);

@@ -9,7 +9,7 @@
 @endsection
 
 @section('content')
-    <div class="mb-4 d-flex flex-row justify-content-between align-items-center">
+    <div class="mb-4 mt-8 d-flex flex-row justify-content-between align-items-center">
         <div class="col-md-10 col-12">
             <h4 class="fw-bold mb-0">Event Management</h4>
         </div>
@@ -46,9 +46,6 @@
 
 @section('page-js')
     <script>
-        @php
-            $managePermission = 'event_management.manage';
-        @endphp
         const routeList = "{{ route('event_management.list') }}";
         const routeStore = "{{ route('event_management.store') }}";
         const routeUpdate = "{{ route('event_management.update', ['event_management' => ':event_management']) }}";
@@ -105,14 +102,6 @@
                         data: 'action'
                     },
                 ],
-                dom: '<"row"' +
-                    '<"col-md-2"<"ms-n2"l>>' +
-                    '<"col-md-10"<"dt-action-buttons text-xl-end text-lg-start text-md-end text-start d-flex align-items-center justify-content-end flex-md-row flex-column mb-6 mb-md-0 mt-n6 mt-md-0"fB>>' +
-                    '>t' +
-                    '<"row"' +
-                    '<"col-sm-12 col-md-6"i>' +
-                    '<"col-sm-12 col-md-6"p>' +
-                    '>',
                 language: {
                     sLengthMenu: '_MENU_',
                     search: '',
@@ -122,19 +111,6 @@
                         previous: '<i class="ti ti-chevron-left ti-sm"></i>'
                     }
                 },
-                buttons: [
-                    @if (auth()->user()->hasPermissionTo($managePermission))
-                        {
-                            text: '<i class="ti ti-plus me-0 me-sm-1 ti-xs"></i><span class="d-none d-sm-inline-block">' +
-                                addButtonTitle + '</span>',
-                            className: 'add-new btn btn-primary ms-4 waves-effect waves-light',
-                            attr: {
-                                'data-bs-toggle': 'modal',
-                                'data-bs-target': '#modal-add'
-                            }
-                        }
-                    @endif
-                ],
             });
         }
 
@@ -153,7 +129,6 @@
             modal.find('input[id="id"]').val(id);
             modal.find('button[data-repeater-create]').attr('disabled', true);
             modal.modal('show');
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -164,6 +139,24 @@
             });
         }
 
+        let modal = $('#modal-url');
+        let showUrl = modal.find('input[id="url_photobooth"]');
+        let gotoPage = modal.find('a[id="modal-go-to-page"]');
+        function showURL(e) {
+            let id = e.attr('data-id');
+            let url = 'http://localhost:3000/' + id;
+            modal.modal('show');
+            showUrl.val(url);
+            gotoPage.attr('href',url);
+            gotoPage.attr('target','_blank');
+        }
+
+        function copyURL(){
+            showUrl.select();
+            console.log('is copied');
+            document.execCommand('copy');
+        }
+
         $('#modal-add').on('hide.bs.modal', function() {
             $('#modal-add').find('input[name="_method"]').val("POST");
             $('#modal-add').find('input[id="id"]').val(null);
@@ -172,6 +165,9 @@
             $('#modal-add').find('form').attr('action', routeStore);
         });
 
+        $('#modal-go-to-page').on('click', function(){
+            $('#modal-url').modal('hide')
+        })
 
         // Filter Function
 
