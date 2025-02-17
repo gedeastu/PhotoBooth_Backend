@@ -1,5 +1,5 @@
 <nav class="layout-navbar rounded navbar bg-navbar-theme"
-    id="layout-navbar" style="margin-left:2rem; margin-right: 2rem; margin-top: 1rem; padding: 1.3rem; height: 15%;">
+    id="layout-navbar" style="padding: 1.3rem; height: 15%;">
     <div class="navbar-nav-right" id="navbar-collapse" style="display: flex; flex-direction: column; justify-content: space-evenly; height: 100%;">
         <div class="d-flex align-items-center">
             <!-- Search -->
