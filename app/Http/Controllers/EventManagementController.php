@@ -57,7 +57,7 @@ class EventManagementController extends Controller
                     $url = route('event_management.update-status', $row->id_event);
 
                     $btn = "<div class='d-flex justfiy-content-center'>
-                        <a data-bs-toggle='modal' data-id='{$row->id_event}' class='cursor-pointer mx-1 text-primary'>
+                        <a href='".route('event_management.show', $row->id_event)."' class='cursor-pointer mx-1 text-primary'>
                             <i class='tf-icons ti ti-file-text'></i>
                         </a>
                         <a data-bs-toggle='modal' data-id='{$row->id_event}' onclick=edit($(this)) class='cursor-pointer mx-1 text-warning'>
@@ -195,5 +195,11 @@ class EventManagementController extends Controller
         } catch (Exception $e) {
             return Response::errorCatch($e);
         }
+    }
+
+    public function show($id)
+    {
+        $event = EventManagement::findOrFail($id); // Retrieve event by ID
+        return view('event_management.detail', compact('event')); // Pass event data to the view
     }
 }

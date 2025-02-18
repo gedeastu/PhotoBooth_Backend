@@ -1,0 +1,332 @@
+@extends('layouts.app')
+
+@section('page-style')
+    <style>
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .theme-preview {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px;
+            transition: all 0.3s ease;
+        }
+        .theme-preview:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .theme-preview.selected {
+            border: 2px solid #ff5722;
+        }
+        .info-label {
+            font-weight: 500;
+            color: #6c757d;
+        }
+        .progress-circle {
+            width: 120px;
+            height: 120px;
+        }
+        .theme-info-icon {
+            cursor: pointer;
+        }
+    </style>
+@endsection
+
+@section('meta-header')
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+@endsection
+
+@section('content')
+    <div class="mb-4 mt-8 d-flex">
+        <h4 class="fw-bold mb-0">Detail Event</h4>
+    </div>
+
+    <div class="d-flex flex-row gap-4 mb-2">
+        <!-- Event Information Card -->
+        <div class="card col-md-3">
+            <div class="card-header">
+                <h5 class="card-title">Informasi Event</h5>
+            </div>
+            <div class="card-body">
+                    <div class="row col-12 mb-4">
+                        <div class="flex-shrink col-5 d-flex justify-content-between">
+                            <div class="d-flex flex-row gap-1">
+                                <i class="tf-icons ti ti-calendar-event"></i>
+                                <span class="info-label">Nama Event</span>
+                            </div>
+                            <span class="info-label">:</span>
+                        </div>
+                        <span class="col-7">Pertamina</span>
+                    </div>
+                    <div class="row col-12 mb-4">
+                        <div class="flex-shrink col-5 d-flex justify-content-between">
+                            <div class="d-flex flex-row gap-1">
+                                <i class="tf-icons ti ti-file-description"></i>
+                                <span class="info-label">Deskripsi Singkat</span>
+                            </div>
+                            <span class="info-label">:</span>
+                        </div>
+                        <span class="col-7">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>
+                    </div>
+                    <div class="row col-12 mb-4">
+                        <div class="flex-shrink col-5 d-flex justify-content-between">
+                            <div class="d-flex flex-row gap-1">
+                                <i class="tf-icons ti ti-calendar"></i>
+                                <span class="info-label">Tanggal Event</span>
+                            </div>
+                            <span class="info-label">:</span>
+                        </div>
+                        <span class="col-7">Pertamina</span>
+                    </div>
+                    <div class="row col-12 mb-4">
+                        <div class="flex-shrink col-5 d-flex justify-content-between">
+                            <div class="d-flex flex-row gap-1">
+                                <i class="tf-icons ti ti-map-pin"></i>
+                                <span class="info-label">Lokasi Event</span>
+                            </div>
+                            <span class="info-label">:</span>
+                        </div>
+                        <span class="col-7">Bandung</span>
+                    </div>
+                    <div class="row col-12">
+                        <div class="flex-shrink col-5 d-flex justify-content-between">
+                            <div class="d-flex flex-row gap-1">
+                                <i class="tf-icons ti ti-user"></i>
+                                <span class="info-label">PIC</span>
+                            </div>
+                            <span class="info-label">:</span>
+                        </div>
+                        <span class="col-7">Nauval Faksi</span>
+                    </div>
+            </div>
+        </div>
+
+         <!-- Data Pendapatan Card -->
+         <div class="card col-md-9">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Data Pendapatan</h5>
+                <div class="d-flex">
+                    <button class="btn btn-primary flex-fill rounded-0 rounded-start">
+                        <i class="ti ti-chevron-down"></i>
+                    </button>
+                    <button class="btn btn-primary flex-fill rounded-0 rounded-end">
+                        <i class="ti ti-chevron-up"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table border">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="5%">NO</th>
+                                <th width="20%">ID PEMBAYARAN</th>
+                                <th width="20%">TOTAL</th>
+                                <th width="20%">WAKTU & TANGGAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>A1122</td>
+                                <td>60.000</td>
+                                <td>18/02/2025 13:45</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-row gap-4">
+        <div class="d-flex flex-column col-md-3">
+            <!-- Rekap Pengguna & Pendapatan Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">Rekap Pengguna & Pendapatan</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-6 d-flex flex-column">
+                            <div class="d-flex flex-row gap-1 align-items-center mb-4">
+                                <div class="avatar rounded-circle p-2 bg-success d-flex justify-content-center align-items-center">
+                                    <i class="tf-icons ti ti-users text-white"></i>
+                                </div>
+                                <h6 class="mb-0">Total Penggunaan</h6>
+                            </div>
+                            <h4 class="fw-bold mb-0">100</h4>
+                        </div>
+                        <div class="col-6 d-flex flex-column">
+                            <div class="d-flex flex-row gap-1 align-items-center mb-4">
+                                <div class="avatar rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #0099FF">
+                                    <i class="tf-icons ti ti-wallet text-white"></i>
+                                </div>
+                                <h6 class="mb-0">Total Pendapatan</h6>
+                            </div>
+                            <h4 class="fw-bold mb-0">Rp1.000.000</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informasi Voucher Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">Informasi Voucher</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 d-flex align-items-center mb-4">
+                            <div class="avatar rounded-circle p-2 bg-danger me-3" style="height: 55px; width: 55px; display: flex; align-items: center; justify-content: center;">
+                                <i class="tf-icons ti ti-ticket text-white fs-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">100</h4>
+                                <h6 class="mb-0">Total Voucher</h6>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 d-flex justify-content-center align-items-center">
+                            <div class="position-relative" style="width: 200px; height: 200px;">
+                                <svg viewBox="0 0 36 36" class="circular-chart" style="width: 100%; height: 100%;" id="progress-circle">
+                                    <path class="circle-bg" 
+                                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                                        fill="none" 
+                                        stroke="#f0f0f0" 
+                                        stroke-width="2.8" />
+                                    <path class="circle" 
+                                        id="progress-arc"
+                                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                                        fill="none" 
+                                        stroke="#0084ff" 
+                                        stroke-width="2.8" 
+                                        stroke-linecap="round" />
+                                    <text x="18" y="18.5" 
+                                        id="progress-text"
+                                        class="percentage" 
+                                        text-anchor="middle" 
+                                        alignment-baseline="middle" 
+                                        font-size="8" 
+                                        font-weight="bold"
+                                        fill="#6c757d">0%</text>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-4 d-flex align-items-center">
+                                <div class="me-3 rounded border border-success p-1 text-success">
+                                    <i class="ti ti-check fs-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold mb-0">80</h4>
+                                <h6 class="mb-0">Voucher Terpakai</h6>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center">
+                                <div class="me-3 rounded border border-danger p-1 text-danger">
+                                    <i class="ti ti-x fs-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold mb-0">20</h4>
+                                <h6 class="mb-0">Voucher Tersisa</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informasi Tema Card -->
+        <div class="card col-md-9">
+            <div class="card-body">
+                <h5 class="fw-semibold">Informasi Tema</h5>
+                
+                <div class="mb-3 mt-4">
+                    <label for="nama_tema" class="form-label">Nama Tema</label>
+                    <input type="text" class="form-control" id="nama_tema" placeholder="Isi Data">
+                </div>
+
+                <hr class="my-5"> 
+                
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <div class="d-flex gap-2">
+                        <i class="tf-icons ti ti-info-circle"></i>
+                        <div>Sesuaikan tema baru dengan struktur halaman yang telah disediakan</div>
+                    </div>
+                    <div class="d-flex gap-4 align-items-center">
+                        <button class="btn btn-primary">
+                            Theme Information
+                        </button>
+                        <i class="tf-icons ti ti-edit text-primary cursor-pointer text-lg fs-4"></i>
+                    </div>
+                </div>
+                
+                <div class="row mt-4 g-3">
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                        <div class="card border bg-transparent shadow-none position-relative">
+                            <img src="path/to/payment-page.jpg" class="card-img-top" alt="Payment Page">
+                            <div class="card-body p-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small>Payment Page</small>
+                                    <button class="btn btn-icon btn-sm btn-text-secondary p-0">
+                                        <i class="tf-icons ti ti-info-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-opacity-10 border border-primary rounded d-none"></div>
+                        </div>
+                    </div>
+        
+                    <!-- Repeat for each Service Page (5 more times) -->
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                        <div class="card border bg-transparent shadow-none position-relative">
+                            <img src="path/to/service-page-1.jpg" class="card-img-top" alt="Service Page">
+                            <div class="card-body p-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small>Service Page</small>
+                                    <button class="btn btn-icon btn-sm btn-text-secondary p-0">
+                                        <i class="tf-icons ti ti-info-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Repeat for remaining service pages -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modals -->
+    @include('event_management.modal')
+@endsection
+
+@section('page-js')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgressCircle(82); // Set initial value to 82%
+        });
+
+        function updateProgressCircle(percentage) {
+            // Calculate the stroke-dasharray value
+            const circumference = 2 * Math.PI * 15.9155; // Based on your circle radius
+            const dashArray = (percentage * circumference / 100) + ', ' + circumference;
+
+            // Update the circle
+            const progressArc = document.getElementById('progress-arc');
+            progressArc.setAttribute('stroke-dasharray', dashArray);
+
+            // Update the text
+            const progressText = document.getElementById('progress-text');
+            progressText.textContent = percentage + '%';
+        }
+    </script>
+@endsection
