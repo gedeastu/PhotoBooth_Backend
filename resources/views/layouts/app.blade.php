@@ -288,7 +288,7 @@
 
         .isActiveNavbar{
             color: white;
-            background: linear-gradient(to left, #06b6d4, #3b82f6);
+            background: linear-gradient(to left, #FF5412B2, #FF5412);
         }
         .isActiveNavbar .menu-link div{
             color: white;

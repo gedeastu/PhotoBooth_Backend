@@ -14,7 +14,6 @@ class EventManagementController extends Controller
 {
     public function index()
     {
-        
         return view('event_management.index');
     }
 
@@ -23,10 +22,10 @@ class EventManagementController extends Controller
         if(request()->has('status')){
             $event = $event->where('status', request()->status);
         }
-
         return datatables()->of($event->get())
             ->addIndexColumn()
             ->editColumn('kouta_voucher',function($event){
+                // $voucher = DB::table('vouchers')->where('id_event',$event->id_event)->where('status_voucher',1)->count();
                 if ($event->kouta_voucher) {
                     return '<span>'.$event->kouta_voucher.' Voucher</span>';
                 }else{
