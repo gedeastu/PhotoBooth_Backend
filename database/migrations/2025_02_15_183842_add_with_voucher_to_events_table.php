@@ -12,8 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('events', function (Blueprint $table) {
-            // $table->uuid('id_theme')->after('kouta_voucher'); // Add the new column
-            $table->foreign('id_theme')->references('id_theme')->on('themes')->onDelete('cascade');
+            $table->boolean('with_voucher')->after('kouta_voucher'); // Add the new column
         });
     }
 
@@ -23,8 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('events', function (Blueprint $table) {
-            $table->dropForeign(['id_theme']); // Drop foreign key constraint
-            // $table->dropColumn('id_theme');
+            $table->boolean('with_voucher')->after('kouta_voucher');
         });
     }
 };

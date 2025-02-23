@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EventManagementRequest;
 use App\Models\EventManagement;
+use App\Models\Themes;
 use App\Models\Vouchers;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\Response;
@@ -14,7 +15,8 @@ class EventManagementController extends Controller
 {
     public function index()
     {
-        return view('event_management.index');
+        $data['themes'] = Themes::all();
+        return view('event_management.index',$data);
     }
 
     public function list(){
@@ -118,6 +120,7 @@ class EventManagementController extends Controller
             
 
             $event = EventManagement::create($request->all());
+            // dd($event);
 
             if ($event->kouta_voucher > 0) {
                 for ($i = 0; $i < $event->kouta_voucher; $i++) {
@@ -198,7 +201,7 @@ class EventManagementController extends Controller
 
     public function show($id)
     {
-        $event = EventManagement::findOrFail($id); // Retrieve event by ID
-        return view('event_management.detail', compact('event')); // Pass event data to the view
+        $event = EventManagement::findOrFail($id);
+        return view('event_management.detail', compact('event'));
     }
 }

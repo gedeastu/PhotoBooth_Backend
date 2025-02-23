@@ -19,35 +19,109 @@ class ThemesController extends Controller
     // }
     public function index()
     {
-        return view('master-theme.index');
+        $data['information'] = [
+            [
+                'nama_page'=>'Start Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Start.png'
+            ],
+            [
+                'nama_page'=>'Guide Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Guide.png'
+            ],
+            [
+                'nama_page'=>'Payment Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Payment.png'
+            ],
+            [
+                'nama_page'=>'Mode Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Mode.png'
+            ],
+            [
+                'nama_page'=>'Layout Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Layout.png'
+            ],
+            [
+                'nama_page'=>'Take Photo Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Take.png'
+            ],
+            [
+                'nama_page'=>'Preview Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Preview.png'
+            ],
+            [
+                'nama_page'=>'Send Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Send.png'
+            ],
+            [
+                'nama_page'=>'Finish Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Finish.png'
+            ],
+        ];
+        return view('master-theme.index',$data);
     }
 
 
     public function create()
     {
         // $data = $this->createEditData();
-        return view('master_theme.create');
+        return view('master-theme.create');
     }
 
-    public function edit(Themes $themes)
-    {
-        // $data = $this->createEditData();
-        $data['themes'] = $themes;
+    public function show(Themes $master_theme){
+        $detail_theme = DB::table('images_theme')
+            ->join('themes', 'themes.id_theme', '=', 'images_theme.id_theme')
+            ->select('images_theme.*', 'themes.nama_theme')
+            ->where('images_theme.id_theme', $master_theme->id_theme)
+            ->get();
+        $detail_theme->transform(function($item){
+            $item->image = asset('storage/'.$item->image);
+            $item->nama_page = str_replace('_', ' ', $item->nama_page);
+            return $item;
+        });
+        return Response::success($detail_theme,'Data is Retrieved!');
+    }
+
+    public function edit(Themes $master_theme){
+        $data['images'] = DB::table('images_theme')
+            ->join('themes', 'themes.id_theme', '=', 'images_theme.id_theme')
+            ->select('images_theme.*', 'themes.nama_theme')
+            ->where('images_theme.id_theme', $master_theme->id_theme)
+            ->get();
+        $data['themes'] = $master_theme;
+        $data['imagesTheme'] = ImagesTheme::where('id_theme',$master_theme->id_theme)->get();
+        
         return view('master-theme.create', $data);
     }
+
 
     public function store(ThemesRequest $request)
     {
         $imageStore = [
-            'start_page_theme'=>$request->file('start_page_theme'),
-            'guide_page_theme'=>$request->file('guide_page_theme'),
-            'payment_page_theme'=>$request->file('payment_page_theme'),
-            'mode_page_theme'=>$request->file('mode_page_theme'),
+            'start_page_theme' => $request->file('start_page_theme'),
+            'guide_page_theme' => $request->file('guide_page_theme'),
+            'payment_page_theme' => $request->file('payment_page_theme'),
+            'mode_page_theme' => $request->file('mode_page_theme'),
+            'layout_page_theme'=> $request->file('layout_page_theme'),
+            'take_page_theme'=> $request->file('take_page_theme'),
+            'sticker_page_theme'=> $request->file('sticker_page_theme'),
+            'send_page_theme'=> $request->file('send_page_theme'),
+            'finish_page_theme'=> $request->file('finish_page_theme')
         ];
+
         try {
             DB::beginTransaction();
             $themes = Themes::create($request->all());
             foreach ($imageStore as $key => $image) {
+                // dd($key);
                 if ($image) {
                     $path = $image->store('backgrounds', 'public');
                     ImagesTheme::create([
@@ -55,6 +129,7 @@ class ThemesController extends Controller
                         'image' => $path,
                         'status_images_theme' => 1,
                         'id_theme' => $themes->id_theme,
+                        'nama_page'=> $key
                     ]);
                 }
             }
@@ -66,37 +141,28 @@ class ThemesController extends Controller
         }
     }
 
-    public function update(ThemesRequest $request, Themes $themes){
+    public function update(ThemesRequest $request, Themes $master_theme){
         $imageStore = [
             'start_page_theme' => $request->file('start_page_theme'),
             'guide_page_theme' => $request->file('guide_page_theme'),
             'payment_page_theme' => $request->file('payment_page_theme'),
             'mode_page_theme' => $request->file('mode_page_theme'),
+            'layout_page_theme'=> $request->file('layout_page_theme'),
+            'take_page_theme'=> $request->file('take_page_theme'),
+            'sticker_page_theme'=> $request->file('sticker_page_theme'),
+            'send_page_theme'=> $request->file('send_page_theme'),
+            'finish_page_theme'=> $request->file('finish_page_theme')
         ];
-
         try {
             DB::beginTransaction();
-            $themes->update($request->all());
+            $master_theme->update($request->all());
             foreach ($imageStore as $key => $image) {
                 if ($image) {
                     $path = $image->store('backgrounds', 'public');
-                    $imageTheme = ImagesTheme::where('id_theme', $themes->id_theme)
-                        ->where('image', 'like', '%' . $key . '%')
-                        ->first();
-
-                    if ($imageTheme) {
-                        $imageTheme->update([
-                            'image' => $path,
-                            'status_images_theme' => 1,
-                        ]);
-                    } else {
-                        ImagesTheme::create([
-                            'id_images_theme' => (string) Str::uuid(),
-                            'image' => $path,
-                            'status_images_theme' => 1,
-                            'id_theme' => $themes->id_theme,
-                        ]);
-                    }
+                    ImagesTheme::updateOrCreate(
+                        ['id_theme' => $master_theme->id_theme, 'nama_page' => $key],
+                        ['image' => $path]
+                    );
                 }
             }
             DB::commit();
@@ -124,7 +190,6 @@ class ThemesController extends Controller
                 }
             })
             ->addColumn('actions', function ($row) {
-
                 if(auth()->user()->hasPermissionTo('master-theme.manage')){
                     $icon = ($row->status_theme) ? "ti-circle-x" : "ti-circle-check";
                     $color = ($row->status_theme) ? "danger" : "success";
@@ -132,13 +197,13 @@ class ThemesController extends Controller
                     $url = route('master-theme.update-status', $row->id_theme);
 
                     $btn = "<div class='d-flex justfiy-content-center'>
-                        <a class='cursor-pointer mx-1 text-primary'>
+                        <a data-bs-toggle='modal' class='cursor-pointer  w-2 mx-1 text-primary' data-id='{$row->id_theme}' onclick=detail($(this))>
                             <i class='tf-icons ti ti-file-text'></i>
                         </a>
-                        <a href='".route('master-theme.edit', $row->id_theme)."' class='cursor-pointer mx-1 text-warning'>
+                        <a href='".route('master-theme.edit', $row->id_theme)."' class='cursor-pointer mx-1 text-warning  w-2'>
                             <i class='tf-icons ti ti-edit' ></i>
                         </a>
-                        <a title='Activate' data-url='{$url}' data-function='afterUpdateStatus' class='update-status cursor-pointer mx-1  text-{$color}'>
+                        <a title='Activate' data-url='{$url}' data-function='afterUpdateStatus' class='update-status cursor-pointer mx-1  text-{$color}  w-2'>
                             <i class='tf-icons ti {$icon}'></i>
                         </a>
                     </div>";
@@ -151,6 +216,7 @@ class ThemesController extends Controller
             ->rawColumns(['status_theme', 'actions', 'nama_theme'])
             ->make(true);
     }
+
     public function update_status(string $id)
     {
         try {

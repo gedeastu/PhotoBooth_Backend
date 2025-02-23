@@ -1,7 +1,27 @@
 @extends('layouts.app')
 
 @section('page-style')
-    <style></style>
+    <style>
+        .carousel-control-prev,.carousel-control-next{
+            bottom: -2.8rem !important;
+            top: auto !important;
+            opacity: 100;
+        }
+        .page-link.active,
+        .active>.page-link {
+            background-color: #FF5412 !important;
+        }
+
+        .page-item.active .page-link,
+        .page-item.active .page-link:hover {
+            border-color: #FF5412 !important;
+            background-color: transparent;
+        }
+
+        p.mt-5{
+            margin-bottom: 0.5rem !important;
+        }
+    </style>
 @endsection
 
 @section('meta-header')
@@ -9,11 +29,14 @@
 @endsection
 
 @section('content')
-    <div class="mb-4 d-flex flex-row justify-content-between align-items-center">
-        <div class="col-md-10 col-12">
+    <div class="mb-4 mt-0 d-flex flex-row justify-content-between align-items-center">
+        <div class="col">
             <h4 class="fw-bold mb-0">Master Tema</h4>
         </div>
-        <div class="text-end" style="width: 7rem;">
+        <div style="width: 12rem; margin-right: 0.5rem;">
+            <button class="btn btn-primary btn-icon d-flex flex-row gap-2 text-white" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#modal-info"><i class="tf-icons ti ti-info-circle"></i><span>Theme Information</span></button>
+        </div>
+        <div class="text-end" style="width: 7rem; margin-right: 0.5rem; display: flex; flex-direction: row;">
             <a class="btn btn-primary btn-icon d-flex flex-row gap-2 text-white" href="{{ route('master-theme.create') }}" style="width: 100%;" ><i class="tf-icons ti ti-plus"></i><span>Theme</span></a>
         </div>
         <div class=" text-end">
@@ -38,7 +61,7 @@
             </table>
         </div>
     </div>
-    {{-- @include('event_management.modal') --}}
+    @include('master-theme.modal')
 @endsection
 
 
@@ -51,17 +74,35 @@
         const routeStore = "{{ route('master-theme.store') }}";
         const routeEdit = "{{ route('master-theme.edit', ['master_theme' => ':master_theme']) }}";
         const routeUpdate = "{{ route('master-theme.update', ['master_theme' => ':master_theme']) }}";
+        const routeShow = "{{ route('master-theme.show', ['master_theme' => ':master_theme']) }}";
         const routeParam = "master_theme";
         const dataTableId = "#master_theme_table";
         const searchPlaceholder = "Search Theme";
 
         $(document).ready(function() {
             datatables();
-            tooltip()
+            tooltip();
+            updateButtons();
+            carousel.on('slid.bs.carousel', updateButtons);
         });
 
+        const carousel = $('#themeInformation');
+        const prevButton = carousel.find('.carousel-control-prev');
+        const nextButton = carousel.find('.carousel-control-next');
+        function updateButtons() {
+            const activeItem = carousel.find('.carousel-item.active');
+            const currentIndex = activeItem.index();
+            const totalItems = carousel.find('.carousel-item').length;
+            prevButton.toggleClass('d-none', currentIndex === 0);
+            prevButton.toggleClass('d-block', currentIndex !== 0);
+
+            nextButton.toggleClass('d-none', currentIndex === totalItems - 1);
+            nextButton.toggleClass('d-block', currentIndex !== totalItems - 1);
+        }
+
+
         function afterUpdateStatus(response) {
-            $(dataTableId).DataTable().ajax.url(url).load();
+            filterData();
         }
 
         function datatables(){
@@ -97,30 +138,83 @@
             })
         }
 
-        // function filterData() {
-        //     let data = $('#filter_form').serialize();
+        function detail(e) {
+            const id = e.attr('data-id');
+            let url = routeShow.replace(`:${routeParam}`,id);
+            let modal = $('#modal-detail');
+            console.log(url);
+            modal.modal('show');
+            $.ajax({
+                type:'GET',
+                url:url,
+                success:function(response){
+                    const datas = response.data;
+                    console.log(datas)
+                    const detail_inner = $('.detail-inner');
+                    detail_inner.empty();
+                    let detail_datas;
+                    datas.forEach((element,index) => {
+                        detail_datas=`
+                                <div class="carousel-item ${index === 0 ? 'active' : '' }">
+                                    <div style="height: 30rem;" class="">
+                                        <img src="${element.image}" alt="" style="object-fit: contain; width: 100%; height: 100%;"/>
+                                    </div>
+                                    <p class="mx-auto mt-5 text-center" style="font-weight: 700;">
+                                        ${element.nama_page}
+                                    </p>
+                                </div>
+                        `;
+                        detail_inner.append(detail_datas);
+                    });
+                    let carouselElement = document.getElementById('detailTheme');
+                    let carousel = new bootstrap.Carousel(document.getElementById('detailTheme'), {
+                        interval: false,
+                        wrap: false
+                    });
+                    carousel.to(0);
+                    let $prevButton = $(carouselElement).find('.carousel-control-prev');
+                    let $nextButton = $(carouselElement).find('.carousel-control-next');
 
-        //     data = data.replace(/[^&]+=\.?(?:&|$)/g, '');
+                    function updateCarouselButtons() {
+                        let $activeItem = $(carouselElement).find('.carousel-item.active');
+                        let currentIndex = $activeItem.index();
+                        let totalItems = $(carouselElement).find('.carousel-item').length;
+                        $prevButton.toggleClass('d-none', currentIndex === 0);
+                        $nextButton.toggleClass('d-none', currentIndex === totalItems - 1);
+                    }
+                    
+                    updateCarouselButtons();
+                    
+                    $(carouselElement).on('slid.bs.carousel', function () {
+                        updateCarouselButtons();
+                    });
+                }
+            })
+        }
 
-        //     let url = `${routeList}?${data}`;
-        //     $(dataTableId).DataTable().ajax.url(url).load();
-        //     $('#modal-filter').offcanvas('hide');
-        //     tooltip();
-        // }
+        function filterData() {
+            let data = $('#filter_form').serialize();
 
-        // $('#filter_form').on('submit', function(e) {
-        //     e.preventDefault();
-        //     filterData();
-        // });
+            data = data.replace(/[^&]+=\.?(?:&|$)/g, '');
 
-        // $('#reset-filter').on('click', function() {
-        //     $('#filter_form').trigger('reset');
-        //     $('#filter_form').find('select').trigger('change');
-        //     $(dataTableId).DataTable().ajax.url(routeList).load();
-        //     $('#modal-filter').offcanvas('hide');
-        //     tooltip();
-        // });
+            let url = `${routeList}?${data}`;
+            $(dataTableId).DataTable().ajax.url(url).load();
+            $('#modal-filter').offcanvas('hide');
+            tooltip();
+        }
 
+        $('#filter_form').on('submit', function(e) {
+            e.preventDefault();
+            filterData();
+        });
+
+        $('#reset-filter').on('click', function() {
+            $('#filter_form').trigger('reset');
+            $('#filter_form').find('select').trigger('change');
+            $(dataTableId).DataTable().ajax.url(routeList).load();
+            $('#modal-filter').offcanvas('hide');
+            tooltip();
+        });
     </script>
 @endsection
 

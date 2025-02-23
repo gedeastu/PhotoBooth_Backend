@@ -597,7 +597,7 @@ function insertEditValue(response, modal){
             });
         } else if (element.is('input[type="file"]')) {
             if(value) {
-                let link = `<a href="${value}" target="_blank" class="d-block mt-2 current-file"><small>Lihat Current File</small></a>`;
+                let link = `<a href="${value}" target="_blank" class="d-block mt-2 current-file"><small>Lihat file saat ini</small></a>`;
                 element.after(link);
             }
         } else {

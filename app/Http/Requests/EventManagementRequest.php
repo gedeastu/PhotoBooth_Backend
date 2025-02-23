@@ -24,7 +24,8 @@ class EventManagementRequest extends FormRequest
     {
         $validate =  [
             'nama_event' => 'required|string|max:255',
-            'kouta_voucher' => 'required|integer|min:1',
+            'kouta_voucher' => 'nullable|integer|min:1',
+            'with_voucher' => 'boolean',
             'tema_photobooth' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
 
@@ -41,7 +42,7 @@ class EventManagementRequest extends FormRequest
     {
         return [
             'nama_event.required' => 'Nama event harus diisi.',
-            'kouta_voucher.required' => 'Kouta voucher harus diisi.',
+            'kouta_voucher.min' => 'Kouta voucher tidak boleh kurang dari 1.',
             'tema_photobooth.image' => 'Tema photobooth harus berupa gambar.',
             'tema_photobooth.mimes' => 'Tema photobooth harus berupa file dengan format jpeg, png, jpg, atau gif.',
             'tema_photobooth.max' => 'Tema photobooth tidak boleh lebih dari 2MB.',

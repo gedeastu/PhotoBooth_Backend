@@ -13,7 +13,8 @@ class ImagesTheme extends Model
         'id_images_theme',
         'image',
         'status_images_theme',
-        'id_theme'
+        'id_theme',
+        'nama_page'
     ];
     protected $primaryKey = 'id_images_theme';
 

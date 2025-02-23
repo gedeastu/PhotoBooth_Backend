@@ -19,16 +19,32 @@
                                 placeholder="Kemerdekaan Indonesia ke-190" />
                             <div class="invalid-feedback"></div>
                         </div>
-                        <div class="col-12 mb-3 form-group">
+                        <div class="form-group mb-3 d-flex flex-row gap-3">
+                            <label>
+                                <input type="radio" name="with_voucher" value="1" checked>
+                                Voucher
+                            </label>
+                            <label>
+                                <input type="radio" name="with_voucher" value="0">
+                                Tidak
+                            </label>
+                        </div>
+                        <div id="kouta_voucher" class="col-12 mb-3 form-group">
                             <label for="kouta_voucher" class="form-label">Kuota Voucher</label>
                             <input type="text" id="kouta_voucher" name="kouta_voucher" class="form-control"
                                 placeholder="5" />
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="col-12 mb-3 form-group">
-                            <label for="tema_photobooth" class="form-label">Tema Booth</label>
-                            <input type="file" id="tema_photobooth" name="tema_photobooth" class="form-control"
-                                placeholder="Pilih Gambar untuk Tema" accept="image/*" />
+                            <label for="tema_photobooth" class="form-label">Pilih Tema</label>
+                            <select id="id_theme" name="id_theme" class="select2">
+                                <option disabled selected>Pilih Tema</option>
+                                @foreach ($themes as $value)
+                                    <option value="{{$value->id_theme}}">{{$value->nama_theme}}</option>
+                                @endforeach
+                            </select>
+                            {{-- <input type="file" id="tema_photobooth" name="tema_photobooth" class="form-control"
+                                placeholder="Pilih Gambar untuk Tema" accept="image/*" /> --}}
                             <div class="invalid-feedback"></div>
                         </div>
                     </div>
@@ -64,21 +80,6 @@
             <button type="submit" class="btn btn-primary me-3 data-submit">Submit</button>
             <button type="reset" class="btn btn-label-danger" id="reset-filter">Reset</button>
         </form>
-    </div>
-</div>
-
-<!-- Photo Modal -->
-<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="imageModalLabel">Tema PhotoBooth</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <img id="modalImage" src="" alt="Tema PhotoBooth" class="img-fluid" />
-            </div>
-        </div>
     </div>
 </div>
 

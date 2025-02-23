@@ -2,11 +2,13 @@
 
 @section('page-style')
     <style>
-        .page-link.active, .active > .page-link{
+        .page-link.active,
+        .active>.page-link {
             background-color: #FF5412 !important;
         }
 
-        .page-item.active .page-link, .page-item.active .page-link:hover{
+        .page-item.active .page-link,
+        .page-item.active .page-link:hover {
             border-color: #FF5412 !important;
             background-color: transparent;
         }
@@ -23,15 +25,17 @@
             <h4 class="fw-bold mb-0">Event Management</h4>
         </div>
         <div class="text-end" style="width: 7rem; margin-right: 0.5rem;">
-            <button class="btn btn-primary btn-icon d-flex flex-row gap-2" data-bs-toggle="modal" data-bs-target="#modal-add" style="width: 100%;"><i class="tf-icons ti ti-plus"></i><span>Event</span></button>
+            <button class="btn btn-primary btn-icon d-flex flex-row gap-2" data-bs-toggle="modal" data-bs-target="#modal-add"
+                style="width: 100%;"><i class="tf-icons ti ti-plus"></i><span>Event</span></button>
         </div>
         <div class=" text-end">
             <button class="btn btn-primary btn-icon" data-bs-toggle="offcanvas" data-bs-target="#modal-filter"><i
                     class="tf-icons ti ti-filter"></i></button>
         </div>
     </div>
-    <p class="text-secondary">Data filtering by : <i class='tf-icons ti ti-alert-circle text-primary pb-1'
-            data-bs-toggle="tooltip" data-bs-placement="right" data-bs-original-title="" id="tooltip-filter"></i>
+    <i data-bs-toggle="tooltip" data-bs-placement="right" data-bs-original-title="" id="tooltip-filter"></i>
+    <p class="text-secondary">Data filtering by :
+        <i class='tf-icons ti ti-alert-circle text-primary pb-1'></i>
     </p>
     <div class="card">
         <div class="card-datatable table-responsive">
@@ -65,14 +69,12 @@
         const EditTitle = "Edit Ship";
         const searchPlaceholder = "Search Ship";
         const addButtonTitle = "Ships";
-        //Change above const value for faster development
 
         $(document).ready(function() {
             datatables();
             tooltip();
-        })
-
-        // Callback Function
+            showKoutaVoucher();
+        });
 
         function afterAction(response) {
             $('#modal-add').modal('hide');
@@ -83,8 +85,23 @@
             filterData();
         }
 
-        // Datatable Function
+        function showKoutaVoucher(response = null) {
+            $(`input[name="with_voucher"][value=${response !== null ? response.with_voucher.toString() : "1"}]`).prop('checked', true);
+            if ($('input[name="with_voucher"]:checked').val() === "1") {
+                $('#kouta_voucher').slideDown();
+            }else{
+                $('#kouta_voucher').slideUp();
+            } 
+            $('input[name="with_voucher"]').change(function() {
+                if ($(this).val() === "1") {
+                    $('#kouta_voucher').slideDown();
+                } else {
+                    $('#kouta_voucher').slideUp();
+                }
+            });
+        };
 
+        // Datatable Function
         function datatables() {
             $(dataTableId).DataTable({
                 ajax: routeList,
@@ -124,14 +141,12 @@
         }
 
         // Modal Function
-
         function edit(e) {
             let id = e.attr('data-id');
-
             let action = routeUpdate.replace(`:${routeParam}`, id);
             var url = routeEdit.replace(`:${routeParam}`, id);
-            let modal = $('#modal-add');
             console.log(url)
+            let modal = $('#modal-add');
             modal.find(".modal-title").html(EditTitle);
             modal.find('form').attr('action', action);
             modal.find('input[name="_method"]').val("PUT");
@@ -142,25 +157,29 @@
                 type: 'GET',
                 url: url,
                 success: function(response) {
+                    modal.find('input[name="kouta_voucher"]').val(response.kouta_voucher).trigger('change');
                     insertEditValue(response, modal);
-                    console.log(response)
+                    showKoutaVoucher(response);
                 }
             });
         }
 
+
+
         let modal = $('#modal-url');
         let showUrl = modal.find('input[id="url_photobooth"]');
         let gotoPage = modal.find('a[id="modal-go-to-page"]');
+
         function showURL(e) {
             let id = e.attr('data-id');
             let url = 'http://localhost:3000/' + id;
             modal.modal('show');
             showUrl.val(url);
-            gotoPage.attr('href',url);
-            gotoPage.attr('target','_blank');
+            gotoPage.attr('href', url);
+            gotoPage.attr('target', '_blank');
         }
 
-        function copyURL(){
+        function copyURL() {
             showUrl.select();
             console.log('is copied');
             document.execCommand('copy');
@@ -174,11 +193,9 @@
             $('#modal-add').find('form').attr('action', routeStore);
         });
 
-        $('#modal-go-to-page').on('click', function(){
+        $('#modal-go-to-page').on('click', function() {
             $('#modal-url').modal('hide')
         })
-
-        // Filter Function
 
         function filterData() {
             let data = $('#filter_form').serialize();
@@ -210,7 +227,5 @@
             $('#modalImage').attr('src', imageUrl);
             console.log(imageUrl)
         });
-
     </script>
 @endsection
-

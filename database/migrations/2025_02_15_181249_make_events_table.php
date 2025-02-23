@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('events', function (Blueprint $table) {
             $table->Uuid('id_event')->primary();
             $table->string('nama_event');
-            $table->integer('kouta_voucher');
+            $table->integer('kouta_voucher')->nullable();
             $table->string('tema_photobooth',255)->nullable();
             $table->boolean('status')->default(1);
             $table->timestamps();

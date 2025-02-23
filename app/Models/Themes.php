@@ -15,4 +15,9 @@ class Themes extends Model
         'nama_theme',
         'status_theme',
     ];
+
+    public function imagesTheme()
+    {
+        return $this->hasMany(ImagesTheme::class,'id_images_theme');
+    }
 }

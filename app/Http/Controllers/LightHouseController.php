@@ -103,7 +103,7 @@ class LightHouseController extends Controller
         return view('light-houses.create', $data);
     }
 
-    public function update(LightHouseRequest $request, LightHouse $light_house)
+   public function update(LightHouseRequest $request, LightHouse $light_house)
     {
         try {
             DB::beginTransaction();
