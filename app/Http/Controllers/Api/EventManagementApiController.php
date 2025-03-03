@@ -46,4 +46,13 @@ class EventManagementApiController extends Controller
             return new EventManagementCollection(false, 'An error occurred while creating the data.', null);
         }
     }
+
+    public function getById($id_event){
+        try {
+            $eventName = EventManagement::find($id_event)->toArray();
+            return new EventManagementCollection(true, 'Data retrieved successfully!', $eventName);
+        } catch (\Throwable $th) {
+            return new EventManagementCollection(false, $th->getMessage(), null);
+        }
+    }
 }
