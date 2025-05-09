@@ -123,10 +123,15 @@ class ThemesController extends Controller
             foreach ($imageStore as $key => $image) {
                 // dd($key);
                 if ($image) {
-                    $path = $image->store('backgrounds', 'public');
+                    $filename = uniqid() . '.' . $image->getClientOriginalExtension();
+
+                    $image->move(public_path('storage/backgrounds'), $filename);
+
+                    $relativePath = 'storage/backgrounds/' . $filename;
+                    
                     ImagesTheme::create([
                         'id_images_theme' => (string) Str::uuid(),
-                        'image' => $path,
+                        'image' => $relativePath,
                         'status_images_theme' => 1,
                         'id_theme' => $themes->id_theme,
                         'nama_page'=> $key
