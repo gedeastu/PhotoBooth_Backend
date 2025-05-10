@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => ['*','https://photobooth-backend.technolabs.my.id/','https://photobooth.technolabs.my.id/'],
 
     'allowed_origins_patterns' => [],
 
