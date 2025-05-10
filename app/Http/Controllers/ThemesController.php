@@ -98,7 +98,6 @@ class ThemesController extends Controller
             ->get();
         $data['themes'] = $master_theme;
         $data['imagesTheme'] = ImagesTheme::where('id_theme',$master_theme->id_theme)->get();
-        
         return view('master-theme.create', $data);
     }
 
@@ -123,10 +122,17 @@ class ThemesController extends Controller
             foreach ($imageStore as $key => $image) {
                 // dd($key);
                 if ($image) {
-                    $path = $image->store('backgrounds', 'public');
+                    $filename = uniqid() . '.' . $image->getClientOriginalExtension();
+                    $destination = public_path('backgrounds');
+                    if (!file_exists($destination)) {
+                        mkdir($destination, 0755, true);
+                    }
+                    $image->move($destination, $filename);
+                    $relativePath = 'backgrounds/' . $filename;
+
                     ImagesTheme::create([
                         'id_images_theme' => (string) Str::uuid(),
-                        'image' => $path,
+                        'image' => $relativePath,
                         'status_images_theme' => 1,
                         'id_theme' => $themes->id_theme,
                         'nama_page'=> $key
@@ -158,10 +164,13 @@ class ThemesController extends Controller
             $master_theme->update($request->all());
             foreach ($imageStore as $key => $image) {
                 if ($image) {
-                    $path = $image->store('backgrounds', 'public');
+                    $fileName = uniqid() . '_' . $image->getClientOriginalName();
+                    $destinationPath = public_path('backgrounds');
+                    $image->move($destinationPath, $fileName);
+                    $relativePath = 'backgrounds/' . $fileName;
                     ImagesTheme::updateOrCreate(
                         ['id_theme' => $master_theme->id_theme, 'nama_page' => $key],
-                        ['image' => $path]
+                        ['image' => $relativePath]
                     );
                 }
             }

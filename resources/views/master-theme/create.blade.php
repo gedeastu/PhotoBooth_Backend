@@ -59,8 +59,8 @@
                     <div class="border col rounded mt-5 d-flex flex-row" style="overflow-x: scroll;">
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_start_page_theme" id="preview_start_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'start_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'start_page_theme')->first()->image):asset('assets/img/pages/Start.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[0]->image) ? asset('storage/' . $images[0]->image) : '#'}}" style="object-fit: contain;"> --}}
+                                <img  alt="preview_start_page_theme" id="preview_start_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'start_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'start_page_theme')->first()->image):asset('assets/img/pages/Start.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[0]->image) ? asset( $images[0]->image) : '#'}}" style="object-fit: contain;"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Start Page</span>
@@ -73,7 +73,7 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_guide_page_theme" id="preview_guide_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'guide_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'guide_page_theme')->first()->image):asset('assets/img/pages/Guide.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                <img  alt="preview_guide_page_theme" id="preview_guide_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'guide_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'guide_page_theme')->first()->image):asset('assets/img/pages/Guide.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Guide Page</span>
@@ -86,8 +86,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_payment_page_theme" id="preview_payment_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'payment_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'payment_page_theme')->first()->image):asset('assets/img/pages/Payment.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[2]->image) ? asset('storage/' . $images[2]->image) : '#'}}" alt="preview_payment_page_theme" id="preview_payment_page_theme"> --}}
+                                <img  alt="preview_payment_page_theme" id="preview_payment_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'payment_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'payment_page_theme')->first()->image):asset('assets/img/pages/Payment.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[2]->image) ? asset( $images[2]->image) : '#'}}" alt="preview_payment_page_theme" id="preview_payment_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Payment Page</span>
@@ -100,8 +100,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_mode_page_theme" id="preview_mode_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'mode_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'mode_page_theme')->first()->image):asset('assets/img/pages/Mode.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[3]->image) ? asset('storage/' . $images[3]->image) : '#'}}" alt="preview_mode_page_theme" id="preview_mode_page_theme"> --}}
+                                <img  alt="preview_mode_page_theme" id="preview_mode_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'mode_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'mode_page_theme')->first()->image):asset('assets/img/pages/Mode.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[3]->image) ? asset( $images[3]->image) : '#'}}" alt="preview_mode_page_theme" id="preview_mode_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Mode Page</span>
@@ -114,8 +114,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                                {{-- <img src="{{ isset($images[4]->image) ? asset('storage/' . $images[4]->image) : '#'}}" alt="preview_layout_page_theme" id="preview_layout_page_theme"> --}}
-                                <img  alt="preview_layout_page_theme" id="preview_layout_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'layout_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'layout_page_theme')->first()->image):asset('assets/img/pages/Layout.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[4]->image) ? asset( $images[4]->image) : '#'}}" alt="preview_layout_page_theme" id="preview_layout_page_theme"> --}}
+                                <img  alt="preview_layout_page_theme" id="preview_layout_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'layout_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'layout_page_theme')->first()->image):asset('assets/img/pages/Layout.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Layout Page</span>
@@ -128,8 +128,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_take_page_theme" id="preview_take_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'take_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'take_page_theme')->first()->image):asset('assets/img/pages/Take.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[5]->image) ? asset('storage/' . $images[5]->image) : '#'}}" alt="preview_take_page_theme" id="preview_take_page_theme"> --}}
+                                <img  alt="preview_take_page_theme" id="preview_take_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'take_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'take_page_theme')->first()->image):asset('assets/img/pages/Take.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[5]->image) ? asset( $images[5]->image) : '#'}}" alt="preview_take_page_theme" id="preview_take_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Take Photo Page</span>
@@ -142,8 +142,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_sticker_page_theme" id="preview_sticker_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'sticker_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'sticker_page_theme')->first()->image):asset('assets/img/pages/Preview.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[6]->image) ? asset('storage/' . $images[6]->image) : '#'}}" alt="preview_sticker_page_theme" id="preview_sticker_page_theme"> --}}
+                                <img  alt="preview_sticker_page_theme" id="preview_sticker_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'sticker_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'sticker_page_theme')->first()->image):asset('assets/img/pages/Preview.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[6]->image) ? asset( $images[6]->image) : '#'}}" alt="preview_sticker_page_theme" id="preview_sticker_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Sticker Page</span>
@@ -156,8 +156,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_send_page_theme" id="preview_send_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'send_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'send_page_theme')->first()->image):asset('assets/img/pages/Send.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[7]->image) ? asset('storage/' . $images[7]->image) : '#'}}" alt="preview_send_page_theme" id="preview_send_page_theme"> --}}
+                                <img  alt="preview_send_page_theme" id="preview_send_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'send_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'send_page_theme')->first()->image):asset('assets/img/pages/Send.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[7]->image) ? asset( $images[7]->image) : '#'}}" alt="preview_send_page_theme" id="preview_send_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Send Page</span>
@@ -170,8 +170,8 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                                {{-- <img src="{{ isset($images[8]->image) ? asset('storage/' . $images[8]->image) : '#'}}" alt="preview_finish_page_theme" id="preview_finish_page_theme"> --}}
-                                <img  alt="preview_finish_page_theme" id="preview_finish_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'finish_page_theme')->first()->image) ? asset('storage/' . $imagesTheme->where('nama_page', 'finish_page_theme')->first()->image):asset('assets/img/pages/Finish.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[8]->image) ? asset( $images[8]->image) : '#'}}" alt="preview_finish_page_theme" id="preview_finish_page_theme"> --}}
+                                <img  alt="preview_finish_page_theme" id="preview_finish_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'finish_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'finish_page_theme')->first()->image):asset('assets/img/pages/Finish.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Finish Page</span>
