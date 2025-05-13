@@ -15,7 +15,7 @@ class EventManagementController extends Controller
 {
     public function index()
     {
-        $data['themes'] = Themes::all();
+        $data['themes'] = Themes::all()->where('status_theme',1);
         return view('event_management.index',$data);
     }
 

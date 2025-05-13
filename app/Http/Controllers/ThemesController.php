@@ -83,10 +83,11 @@ class ThemesController extends Controller
             ->where('images_theme.id_theme', $master_theme->id_theme)
             ->get();
         $detail_theme->transform(function($item){
-            $item->image = asset('storage/'.$item->image);
+            $item->image = asset($item->image);
             $item->nama_page = str_replace('_', ' ', $item->nama_page);
             return $item;
         });
+        dd($detail_theme);
         return Response::success($detail_theme,'Data is Retrieved!');
     }
 
