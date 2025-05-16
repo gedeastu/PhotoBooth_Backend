@@ -123,7 +123,8 @@ class ThemesController extends Controller
             foreach ($imageStore as $key => $image) {
                 // dd($key);
                 if ($image) {
-                    $filename = uniqid() . '.' . $image->getClientOriginalExtension();
+                    $extension = $image->getClientOriginalExtension();
+                    $filename = uniqid() . '.' . $extension;
                     $destination = public_path('backgrounds');
                     if (!file_exists($destination)) {
                         mkdir($destination, 0755, true);
