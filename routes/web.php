@@ -17,14 +17,14 @@ Route::get('/', function () {
     if(app_config('app_home') == 'Landing Page'){
         return view('welcome');
     }else{
-        return redirect()->route('home');
+        return redirect()->route('dashboard');
     }
 });
   
 Auth::routes();
 Route::group(['middleware' => ['auth']], function() {
     //dashboard
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
 
     //users
     Route::get('/get-profile', [UserController::class, 'get_profile'])->name('profile.index');

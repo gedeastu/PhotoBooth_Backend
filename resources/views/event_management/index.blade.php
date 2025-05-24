@@ -172,7 +172,7 @@
 
         function showURL(e) {
             let id = e.attr('data-id');
-            let url = 'https://photo.technolabs.my.id/event/' + id;
+            let url = 'http://localhost:3000/event/' + id;
             modal.modal('show');
             showUrl.val(url);
             gotoPage.attr('href', url);

@@ -9,7 +9,10 @@
 @endsection
 
 @section('content')
-    <div class="row g-6">
+    <div class="col">
+        <h4 class="fw-bold mb-0 mt-2">Dashboard Photobooth 2025</h4>
+    </div>
+    <div class="row g-6 mt-4">
         <!-- Website Analytics -->
         <div class="col-lg-6">
             <div class="swiper-container swiper-container-horizontal swiper swiper-card-advance-bg"
@@ -519,7 +522,7 @@
                 <div class="card-body">
                     <div id="totalEarningChart"></div>
                     <div class="d-flex align-items-start my-4">
-                        <div class="badge rounded bg-label-primary p-2 me-4 rounded">
+                        <div class="badge rounded bg-label-primary p-2 me-4">
                             <i class="ti ti-brand-paypal ti-md"></i>
                         </div>
                         <div class="d-flex justify-content-between w-100 gap-2 align-items-center">
@@ -531,7 +534,7 @@
                         </div>
                     </div>
                     <div class="d-flex align-items-start">
-                        <div class="badge rounded bg-label-secondary p-2 me-4 rounded">
+                        <div class="badge bg-label-secondary p-2 me-4 rounded">
                             <i class="ti ti-currency-dollar ti-md"></i>
                         </div>
                         <div class="d-flex justify-content-between w-100 gap-2 align-items-center">
