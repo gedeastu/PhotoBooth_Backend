@@ -20,7 +20,7 @@ class EventManagementController extends Controller
     }
 
     public function list(){
-        $event = new EventManagement;
+        $event = EventManagement::with('themes');
         if(request()->has('status')){
             $event = $event->where('status', request()->status);
         }
@@ -42,13 +42,10 @@ class EventManagementController extends Controller
                 }
             })
             ->editColumn('tema_photobooth', function ($event_management) {
-                if ($event_management->tema_photobooth) {
-                    return '<a href="#" class="view-image mx-auto"  data-image-url="' . asset('storage' . $event_management->tema_photobooth) . '" data-bs-toggle="modal" data-bs-target="#imageModal">
-                        <i class="tf-icons ti ti-link"></i>
-                        Link Tema
-                    </a>';   # code...
-                }else{
-                    return '<span class="badge rounded-pill bg-label-success">No Theme</span>';
+                if ($event_management->themes && $event_management->themes->status_theme != 0) {
+                    return '<span class="badge rounded-pill bg-label-success">'.$event_management->themes->nama_theme.'</span>';
+                } else {
+                    return '<span class="badge rounded-pill bg-label-secondary">No Theme</span>';
                 }
             })            
             ->addColumn('action', function ($row) {
@@ -113,12 +110,11 @@ class EventManagementController extends Controller
         try {
             DB::beginTransaction();
 
-            if ($request->hasFile('tema_photobooth')) {
-                $filePath = $request->file('tema_photobooth')->store('themes', 'public');
-                $request->merge(['tema_photobooth' => $filePath]);
-            }
+            $idTheme = $request->input('id_theme');
+            $request->merge([
+                'id_theme' => empty($idTheme) ? null : $idTheme,
+            ]);
             
-
             $event = EventManagement::create($request->all());
             // dd($event);
 

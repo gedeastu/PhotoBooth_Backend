@@ -38,7 +38,7 @@
                         <div class="col-12 mb-3 form-group">
                             <label for="tema_photobooth" class="form-label">Pilih Tema</label>
                             <select id="id_theme" name="id_theme" class="select2">
-                                <option disabled selected>Pilih Tema</option>
+                                <option value="" selected>Pilih Tema</option>
                                 @foreach ($themes as $value)
                                     <option value="{{$value->id_theme}}">{{$value->nama_theme}}</option>
                                 @endforeach

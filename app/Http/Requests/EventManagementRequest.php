@@ -26,7 +26,13 @@ class EventManagementRequest extends FormRequest
             'nama_event' => 'required|string|max:255',
             'kouta_voucher' => 'nullable|integer|min:1',
             'with_voucher' => 'boolean',
-            'tema_photobooth' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'id_theme' => ['nullable', 'exists:themes,id_theme'],
+            'tema_photobooth' => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif',
+                'max:2048',
+            ],
         ];
 
         if (isset($this->id_event)) {

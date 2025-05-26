@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ThemesRequest;
+use App\Models\EventManagement;
 use App\Models\ImagesTheme;
 use App\Models\Themes;
 use DB;
@@ -236,7 +237,9 @@ class ThemesController extends Controller
 
             $data->status_theme = !$data->status_theme;
             $data->save();
-
+            if ($data->status_theme == 0) {
+                EventManagement::where('id_theme', $id)->update(['id_theme' => null]);
+            }
             return Response::success(null, 'Status successfully changed!');
         } catch (Exception $e) {
             return Response::errorCatch($e);
