@@ -22,7 +22,7 @@
                 <span class="menu-header-text" data-i18n="Dashboard">Dashboard</span>
             </li>
             <li class="menu-item {{ isActiveMenuItem('home') }}">
-                <a href="/home" class="menu-link">
+                <a href="/dashboard" class="menu-link">
                     <i class="menu-icon ti ti-smart-home"></i>
                     <div data-i18n="Dashboards">Dashboards</div>
                 </a>
