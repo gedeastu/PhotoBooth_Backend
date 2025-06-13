@@ -161,10 +161,22 @@ class EventManagementController extends Controller
                     ]);
                 }
             }else if ($event_management->kouta_voucher < $currentVoucherCount) {
-                $excessVouchers = Vouchers::where('id_event',$event_management->id_event)->orderBy('created_at','desc')->skip($event_management->kouta_voucher)->take(PHP_INT_MAX)->get();
+                $excessCount = $currentVoucherCount - $event_management->kouta_voucher;
+                $excessVouchers = Vouchers::where('id_event', $event_management->id_event)
+                ->orderBy('created_at', 'desc')
+                ->orderByRaw("FIELD(status_voucher, false, true)")
+                ->take($excessCount)
+                ->get();
+                // dd($excessVouchers->toArray());
                 foreach ($excessVouchers as $voucher) {
                     $voucher->delete();
                 }
+            }
+
+            if ($event_management->with_voucher == 0) {
+                //dd($event_management->toArray());
+                $event_management->update(['kouta_voucher' => null]);
+                Vouchers::where('id_event', $event_management->id_event)->delete();
             }
 
             DB::commit();
