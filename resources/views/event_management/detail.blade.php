@@ -253,6 +253,7 @@
             <div class="card-body">
                 <h5 class="fw-semibold">Informasi Tema</h5>
                 
+                @if($event->id_theme)
                 <div class="mb-3 mt-4">
                     <label for="nama_tema" class="form-label">Nama Tema</label>
                     <input type="text" class="form-control" id="nama_tema" placeholder="Isi Data" value="{{$themes->nama_theme}}" disabled>
@@ -269,43 +270,12 @@
                         <button class="btn btn-primary">
                             Theme Information
                         </button>
-                        <i class="tf-icons ti ti-edit text-primary cursor-pointer text-lg fs-4"></i>
+                        <a href="{{ route('master-theme.edit', $event->themes) }}" class='cursor-pointer mx-1 text-warning  w-2'>
+                            <i class='tf-icons ti ti-edit' ></i>
+                        </a>
                     </div>
                 </div>
-                
-                {{-- <div class="row mt-4 g-3">
-                    <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-                        <div class="card border bg-transparent shadow-none position-relative">
-                            <img src="path/to/payment-page.jpg" class="card-img-top" alt="Payment Page">
-                            <div class="card-body p-2">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <small>Payment Page</small>
-                                    <button class="btn btn-icon btn-sm btn-text-secondary p-0">
-                                        <i class="tf-icons ti ti-info-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-opacity-10 border border-primary rounded d-none"></div>
-                        </div>
-                    </div>
-        
-                    <!-- Repeat for each Service Page (5 more times) -->
-                    <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-                        <div class="card border bg-transparent shadow-none position-relative">
-                            <img src="path/to/service-page-1.jpg" class="card-img-top" alt="Service Page">
-                            <div class="card-body p-2">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <small>Service Page</small>
-                                    <button class="btn btn-icon btn-sm btn-text-secondary p-0">
-                                        <i class="tf-icons ti ti-info-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Repeat for remaining service pages -->
-                </div> --}}
+
                 <div class="border col rounded mt-5 d-flex flex-row" style="overflow-x: scroll;">
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
@@ -413,7 +383,15 @@
                         </label>
                         <div class="invalid-feedback"></div>
                     </div>
-                </div>   
+                </div> 
+                @else  
+                <div class="gap-2" style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
+                    <span class="">Tidak ada Tema, Ingin membuat tema?</span>
+                    <div class="text-end" style="width: 7rem; display: flex; flex-direction: row;">
+                        <a class="btn btn-primary btn-icon d-flex flex-row gap-2 text-white" href="{{ route('master-theme.create') }}" style="width: 100%;" ><i class="tf-icons ti ti-plus"></i><span>Theme</span></a>
+                    </div>
+                </div>
+                @endif
             </div>
         </div>
     </div>
