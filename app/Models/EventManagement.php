@@ -25,6 +25,6 @@ class EventManagement extends Model
     }
     public function voucher()
     {
-        return $this->hasMany(Vouchers::class,'id_voucher');
+        return $this->hasMany(Vouchers::class,'id_event');
     }
 }

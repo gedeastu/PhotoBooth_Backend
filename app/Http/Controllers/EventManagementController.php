@@ -53,8 +53,8 @@ class EventManagementController extends Controller
                     $color = ($row->status) ? "danger" : "success";
                     
                     $url = route('event_management.update-status', $row->id_event);
-
                     $btn = "<div class='d-flex justfiy-content-center'>
+
                         <a href='".route('event_management.show', $row->id_event)."' class='cursor-pointer mx-1 text-primary'>
                             <i class='tf-icons ti ti-file-text'></i>
                         </a>
@@ -207,9 +207,16 @@ class EventManagementController extends Controller
         }
     }
 
-    public function show($id)
+    public function show($id_event)
     {
-        $event = EventManagement::findOrFail($id);
-        return view('event_management.detail', compact('event'));
+        $data['event'] = EventManagement::with(['themes','voucher'])->findOrFail($id_event);
+        $id_theme = $data['event']->id_theme;
+        $data['themes'] = Themes::with('imagesTheme')->where('status_theme',1)->firstOrFail();
+        $data['voucherTerpakai']= $data['event']->voucher->where('status_voucher',0)->count();
+        $data['voucherBelumTerpakai']= $data['event']->voucher->where('status_voucher',1)->count();
+        $totalVouchers = $data['event']->where('id_event', $id_event)->sum('kouta_voucher');
+        $data['percentageUsed'] = $totalVouchers > 0 ? ($data['voucherTerpakai'] / $totalVouchers) * 100 : 0;
+        // dd($data['percentageUsed']);
+        return view('event_management.detail', $data);
     }
 }

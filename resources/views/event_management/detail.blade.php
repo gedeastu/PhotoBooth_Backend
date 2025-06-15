@@ -37,7 +37,14 @@
 @endsection
 
 @section('content')
-    <div class="mb-4 mt-8 d-flex">
+    <div class="row mb-4">
+        <div class="col-md-10 col-12">
+            <a href="{{ route('event_management.index') }}" class="btn btn-primary">
+                <i class="tf-icons ti ti-arrow-left"></i>&nbsp;<span>Back</span>
+            </a>
+        </div>
+    </div>
+    <div class="mb-4 d-flex">
         <h4 class="fw-bold mb-0">Detail Event</h4>
     </div>
 
@@ -56,7 +63,7 @@
                             </div>
                             <span class="info-label">:</span>
                         </div>
-                        <span class="col-7">Pertamina</span>
+                        <span class="col-7">{{$event->nama_event}}</span>
                     </div>
                     <div class="row col-12 mb-4">
                         <div class="flex-shrink col-5 d-flex justify-content-between">
@@ -182,12 +189,11 @@
                                 <i class="tf-icons ti ti-ticket text-white fs-3"></i>
                             </div>
                             <div>
-                                <h4 class="fw-bold mb-0">100</h4>
+                                <h4 class="fw-bold mb-0">{{$event->kouta_voucher}}</h4>
                                 <h6 class="mb-0">Total Voucher</h6>
                             </div>
                         </div>
                     </div>
-                    
                     <div class="row">
                         <div class="col-md-6 d-flex justify-content-center align-items-center">
                             <div class="position-relative" style="width: 200px; height: 200px;">
@@ -222,8 +228,8 @@
                                     <i class="ti ti-check fs-5"></i>
                                 </div>
                                 <div>
-                                    <h4 class="fw-bold mb-0">80</h4>
-                                <h6 class="mb-0">Voucher Terpakai</h6>
+                                    <h4 class="fw-bold mb-0">{{$voucherTerpakai}}</h4>
+                                    <h6 class="mb-0">Voucher Terpakai</h6>
                                 </div>
                             </div>
                             
@@ -232,7 +238,7 @@
                                     <i class="ti ti-x fs-5"></i>
                                 </div>
                                 <div>
-                                    <h4 class="fw-bold mb-0">20</h4>
+                                    <h4 class="fw-bold mb-0">{{$voucherBelumTerpakai}}</h4>
                                 <h6 class="mb-0">Voucher Tersisa</h6>
                                 </div>
                             </div>
@@ -249,7 +255,7 @@
                 
                 <div class="mb-3 mt-4">
                     <label for="nama_tema" class="form-label">Nama Tema</label>
-                    <input type="text" class="form-control" id="nama_tema" placeholder="Isi Data">
+                    <input type="text" class="form-control" id="nama_tema" placeholder="Isi Data" value="{{$themes->nama_theme}}" disabled>
                 </div>
 
                 <hr class="my-5"> 
@@ -267,7 +273,7 @@
                     </div>
                 </div>
                 
-                <div class="row mt-4 g-3">
+                {{-- <div class="row mt-4 g-3">
                     <div class="col-lg-2 col-md-3 col-sm-4 col-6">
                         <div class="card border bg-transparent shadow-none position-relative">
                             <img src="path/to/payment-page.jpg" class="card-img-top" alt="Payment Page">
@@ -299,20 +305,129 @@
                     </div>
                     
                     <!-- Repeat for remaining service pages -->
-                </div>
+                </div> --}}
+                <div class="border col rounded mt-5 d-flex flex-row" style="overflow-x: scroll;">
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_start_page_theme" id="preview_start_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'start_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'start_page_theme')->first()->image):asset('assets/img/pages/Start.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[0]->image) ? asset( $images[0]->image) : '#'}}" style="object-fit: contain;"> --}}
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Start Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div> 
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_guide_page_theme" id="preview_guide_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'guide_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'guide_page_theme')->first()->image):asset('assets/img/pages/Guide.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Guide Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_payment_page_theme" id="preview_payment_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'payment_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'payment_page_theme')->first()->image):asset('assets/img/pages/Payment.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[2]->image) ? asset( $images[2]->image) : '#'}}" alt="preview_payment_page_theme" id="preview_payment_page_theme"> --}}
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Payment Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_mode_page_theme" id="preview_mode_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'mode_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'mode_page_theme')->first()->image):asset('assets/img/pages/Mode.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[3]->image) ? asset( $images[3]->image) : '#'}}" alt="preview_mode_page_theme" id="preview_mode_page_theme"> --}}
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Mode Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
+                            {{-- <img src="{{ isset($images[4]->image) ? asset( $images[4]->image) : '#'}}" alt="preview_layout_page_theme" id="preview_layout_page_theme"> --}}
+                            <img  alt="preview_layout_page_theme" id="preview_layout_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'layout_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'layout_page_theme')->first()->image):asset('assets/img/pages/Layout.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Layout Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div> 
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_take_page_theme" id="preview_take_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'take_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'take_page_theme')->first()->image):asset('assets/img/pages/Take.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[5]->image) ? asset( $images[5]->image) : '#'}}" alt="preview_take_page_theme" id="preview_take_page_theme"> --}}
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Take Photo Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_sticker_page_theme" id="preview_sticker_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'sticker_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'sticker_page_theme')->first()->image):asset('assets/img/pages/Preview.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[6]->image) ? asset( $images[6]->image) : '#'}}" alt="preview_sticker_page_theme" id="preview_sticker_page_theme"> --}}
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Sticker Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
+                            <img  alt="preview_send_page_theme" id="preview_send_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'send_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'send_page_theme')->first()->image):asset('assets/img/pages/Send.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[7]->image) ? asset( $images[7]->image) : '#'}}" alt="preview_send_page_theme" id="preview_send_page_theme"> --}}
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Send Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
+                            {{-- <img src="{{ isset($images[8]->image) ? asset( $images[8]->image) : '#'}}" alt="preview_finish_page_theme" id="preview_finish_page_theme"> --}}
+                            <img  alt="preview_finish_page_theme" id="preview_finish_page_theme" src="{{ isset($themes->imagesTheme?->where('nama_page', 'finish_page_theme')->first()->image) ? asset( $themes->imagesTheme->where('nama_page', 'finish_page_theme')->first()->image):asset('assets/img/pages/Finish.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
+                            <span>Finish Page</span>
+                            <i class="tf-icons ti ti-info-circle"></i>
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>   
             </div>
         </div>
     </div>
 
 
     <!-- Modals -->
-    @include('event_management.modal')
+    {{-- @include('event_management.modal') --}}
 @endsection
 
 @section('page-js')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            updateProgressCircle(82); // Set initial value to 82%
+            const percentage = {{ intval($percentageUsed) }};
+            updateProgressCircle(percentage); // Set initial value to 82%
         });
 
         function updateProgressCircle(percentage) {

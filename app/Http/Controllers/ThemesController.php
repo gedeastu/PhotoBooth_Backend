@@ -88,7 +88,6 @@ class ThemesController extends Controller
             $item->nama_page = str_replace('_', ' ', $item->nama_page);
             return $item;
         });
-        dd($detail_theme);
         return Response::success($detail_theme,'Data is Retrieved!');
     }
 

@@ -18,6 +18,6 @@ class Themes extends Model
 
     public function imagesTheme()
     {
-        return $this->hasMany(ImagesTheme::class,'id_images_theme');
+        return $this->hasMany(ImagesTheme::class,'id_theme');
     }
 }

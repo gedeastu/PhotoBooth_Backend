@@ -9,6 +9,8 @@
                 <div id="themeInformation" class="carousel slide carousel-fade" data-bs-ride="false" style="width: 100%; height: 100%; position: relative;">
                     <div class="carousel-inner mb-10">
                         @foreach ($information as $index => $value)
+                        {{-- @dd($information) --}}
+                        {{-- @dd($value['image']) --}}
                             <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
                                 <div style="height: 30rem;">
                                     <img src="{{asset($value['image'])}}" alt="" style="object-fit: contain; width: 100%; height: 100%;"/>

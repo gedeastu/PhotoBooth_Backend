@@ -138,6 +138,27 @@
             })
         }
 
+        function defaultThemes(namaPage) {
+            switch (namaPage) {
+                case "start page theme":
+                    return "{{asset('assets/img/pages/Start.png')}}";
+                case "guide page theme":
+                    return "{{asset('assets/img/pages/Guide.png')}}";
+                case "payment page theme":
+                    return "{{asset('assets/img/pages/Payment.png')}}";
+                case "layout page theme":
+                    return "{{asset('assets/img/pages/Layout.png')}}";
+                case "take page theme":
+                    return "{{asset('assets/img/pages/Take.png')}}";
+                case "sticker page theme":
+                    return "{{asset('assets/img/pages/Preview.png')}}";
+                case "finish page theme":
+                    return "{{asset('assets/img/pages/Finish.png')}}";
+                default:
+                    return ''; // fallback kosong agar tidak error
+            }    
+        }
+
         function detail(e) {
             const id = e.attr('data-id');
             let url = routeShow.replace(`:${routeParam}`,id);
@@ -147,48 +168,132 @@
             $.ajax({
                 type:'GET',
                 url:url,
-                success:function(response){
-                    const datas = response.data;
-                    console.log(datas)
-                    const detail_inner = $('.detail-inner');
-                    detail_inner.empty();
-                    let detail_datas;
-                    datas.forEach((element,index) => {
-                        detail_datas=`
-                                <div class="carousel-item ${index === 0 ? 'active' : '' }">
-                                    <div style="height: 30rem;" class="">
-                                        <img src="${element.image}" alt="" style="object-fit: contain; width: 100%; height: 100%;"/>
+                success: function (response) {
+                        const datas = response.data;
+                        const detail_inner = $('.detail-inner');
+                        detail_inner.empty();
+
+                        if (!Array.isArray(datas) || datas.length === 0) {
+                            detail_inner.html('<p class="text-center">No data found</p>');
+                            return;
+                        }
+
+                        const listNameTheme = [
+                            "start page theme",
+                            "guide page theme",
+                            "payment page theme",
+                            "layout page theme",
+                            "take page theme",
+                            "sticker page theme",
+                            "finish page theme"
+                        ];
+
+                        // Urutkan sesuai urutan listNameTheme
+                        const sortedDatasFromStart = datas.sort((a, b) => {
+                            const indexA = listNameTheme.indexOf(a.nama_page);
+                            const indexB = listNameTheme.indexOf(b.nama_page);
+                            return indexA - indexB;
+                        });
+
+                        let detail_datas = '';
+                        listNameTheme.forEach((element, index) => {
+                            // Cari data dengan nama_page sesuai dari listNameTheme
+                            const data = sortedDatasFromStart.find(item => item.nama_page === element) || {};
+
+                            const imageSrc = data.image ? data.image : defaultThemes(element);
+                            const namaPage = data.nama_page ? data.nama_page : element;
+                            console.log(defaultThemes(element))
+                            console.log(data.image)
+                            const detail_datas = `
+                                <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                                    <div style="height: 30rem;">
+                                        <img src="${imageSrc}" alt="" style="object-fit: contain; width: 100%; height: 100%;" />
                                     </div>
                                     <p class="mx-auto mt-5 text-center" style="font-weight: 700;">
-                                        ${element.nama_page}
+                                        ${namaPage}
                                     </p>
                                 </div>
-                        `;
-                        detail_inner.append(detail_datas);
-                    });
-                    let carouselElement = document.getElementById('detailTheme');
-                    let carousel = new bootstrap.Carousel(document.getElementById('detailTheme'), {
-                        interval: false,
-                        wrap: false
-                    });
-                    carousel.to(0);
-                    let $prevButton = $(carouselElement).find('.carousel-control-prev');
-                    let $nextButton = $(carouselElement).find('.carousel-control-next');
+                            `;
 
-                    function updateCarouselButtons() {
-                        let $activeItem = $(carouselElement).find('.carousel-item.active');
-                        let currentIndex = $activeItem.index();
-                        let totalItems = $(carouselElement).find('.carousel-item').length;
-                        $prevButton.toggleClass('d-none', currentIndex === 0);
-                        $nextButton.toggleClass('d-none', currentIndex === totalItems - 1);
-                    }
-                    
-                    updateCarouselButtons();
-                    
-                    $(carouselElement).on('slid.bs.carousel', function () {
+                            detail_inner.append(detail_datas);
+                        });
+
+                        const carouselElement = document.getElementById('detailTheme');
+
+                        // Destroy previous carousel instance if any (prevent duplicate init)
+                        if (bootstrap.Carousel.getInstance(carouselElement)) {
+                            bootstrap.Carousel.getInstance(carouselElement).dispose();
+                        }
+
+                        // Re-init carousel and move to first item
+                        const carousel = new bootstrap.Carousel(carouselElement, {
+                            interval: false,
+                            wrap: false
+                        });
+
+                        carousel.to(0); // Move to first slide manually
+
+                        // Update Prev / Next Button visibility
+                        const $prevButton = $(carouselElement).find('.carousel-control-prev');
+                        const $nextButton = $(carouselElement).find('.carousel-control-next');
+
+                        function updateCarouselButtons() {
+                            const $activeItem = $(carouselElement).find('.carousel-item.active');
+                            const currentIndex = $activeItem.index();
+                            const totalItems = $(carouselElement).find('.carousel-item').length;
+                            $prevButton.toggleClass('d-none', currentIndex === 0);
+                            $nextButton.toggleClass('d-none', currentIndex === totalItems - 1);
+                        }
+
                         updateCarouselButtons();
-                    });
-                }
+
+                        $(carouselElement).on('slid.bs.carousel', updateCarouselButtons);
+
+                        // Tampilkan modal setelah semua siap
+                        $('#modal-detail').modal('show');
+                    }
+                // success:function(response){
+                //     const datas = response.data;
+                //     console.log(datas)
+                //     const detail_inner = $('.detail-inner');
+                //     detail_inner.empty();
+                //     let detail_datas;
+                //     datas.forEach((element,index) => {
+                //         detail_datas=`
+                //                 <div class="carousel-item ${index === 0 ? 'active' : '' }">
+                //                     <div style="height: 30rem;" class="">
+                //                         <img src="${element.image}" alt="" style="object-fit: contain; width: 100%; height: 100%;"/>
+                //                     </div>
+                //                     <p class="mx-auto mt-5 text-center" style="font-weight: 700;">
+                //                         ${element.nama_page}
+                //                     </p>
+                //                 </div>
+                //         `;
+                //         detail_inner.append(detail_datas);
+                //     });
+                //     let carouselElement = document.getElementById('detailTheme');
+                //     let carousel = new bootstrap.Carousel(document.getElementById('detailTheme'), {
+                //         interval: false,
+                //         wrap: false
+                //     });
+                //     carousel.to(0);
+                //     let $prevButton = $(carouselElement).find('.carousel-control-prev');
+                //     let $nextButton = $(carouselElement).find('.carousel-control-next');
+
+                //     function updateCarouselButtons() {
+                //         let $activeItem = $(carouselElement).find('.carousel-item.active');
+                //         let currentIndex = $activeItem.index();
+                //         let totalItems = $(carouselElement).find('.carousel-item').length;
+                //         $prevButton.toggleClass('d-none', currentIndex === 0);
+                //         $nextButton.toggleClass('d-none', currentIndex === totalItems - 1);
+                //     }
+                    
+                //     updateCarouselButtons();
+                    
+                //     $(carouselElement).on('slid.bs.carousel', function () {
+                //         updateCarouselButtons();
+                //     });
+                // }
             })
         }
 
