@@ -65,8 +65,8 @@
         const routeEdit = "{{ route('event_management.edit', ['event_management' => ':event_management']) }}";
         const routeParam = "event_management"
         const dataTableId = "#event_management_table";
-        const AddTitle = "Add Ship";
-        const EditTitle = "Edit Ship";
+        const AddTitle = "Add Event";
+        const EditTitle = "Edit Event";
         const searchPlaceholder = "Search Ship";
         const addButtonTitle = "Ships";
 

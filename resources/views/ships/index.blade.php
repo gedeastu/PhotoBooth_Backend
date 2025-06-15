@@ -50,8 +50,8 @@
         const routeEdit = "{{ route('ships.edit', ['ship' => ':ship']) }}";
         const routeParam = "ship"
         const dataTableId = "#ships-table";
-        const AddTitle = "Add Ship";
-        const EditTitle = "Edit Ship";
+        const AddTitle = "Add Event";
+        const EditTitle = "Edit Event";
         const searchPlaceholder = "Search Ship";
         const addButtonTitle = "Ships";
         //Change above const value for faster development

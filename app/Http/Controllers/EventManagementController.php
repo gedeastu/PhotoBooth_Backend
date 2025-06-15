@@ -210,8 +210,7 @@ class EventManagementController extends Controller
     public function show($id_event)
     {
         $data['event'] = EventManagement::with(['themes','voucher'])->findOrFail($id_event);
-        $id_theme = $data['event']->id_theme;
-        $data['themes'] = Themes::with('imagesTheme')->where('status_theme',1)->firstOrFail();
+        $data['themes'] = Themes::with('imagesTheme')->where('status_theme',1)->get();
         $data['voucherTerpakai']= $data['event']->voucher->where('status_voucher',0)->count();
         $data['voucherBelumTerpakai']= $data['event']->voucher->where('status_voucher',1)->count();
         $totalVouchers = $data['event']->where('id_event', $id_event)->sum('kouta_voucher');

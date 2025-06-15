@@ -94,7 +94,7 @@ if (!function_exists('app_config')) {
     {
         $config = [
             'app_home' => 'Dashboard',
-            'app_name' => '1.0.0 | Techno Project Template',
+            'app_name' => 'Content Management System || BootFinity',
             'app_logo' => '/assets/img/favicon/favicon.svg',
             'sidebar_name' => 'Techno',
             'sidebar_logo' => '/assets/svg/icons/vuexy-sidebar.svg',
