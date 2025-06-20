@@ -40,10 +40,10 @@ class ThemesRequest extends FormRequest
             // 'finish_page_theme'=> 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
 
-        if (isset($this->id_event)) {
-            $validate['nama_event'] = [
+        if (isset($this->id_theme)) {
+            $validate['nama_theme'] = [
                 'required',
-                Rule::unique('events')->ignore($this->id_event, 'id_event'),
+                Rule::unique('themes')->ignore($this->id_theme, 'id_theme'),
             ];
         }
         return $validate;
@@ -52,7 +52,7 @@ class ThemesRequest extends FormRequest
     public function messages()
     {
         return [
-            'nama_event.required' => 'Nama event harus diisi.',
+            'nama_theme.required' => 'Nama Tema harus diisi.',
         ];
     }
 }

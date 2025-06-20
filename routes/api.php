@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\EventManagementApiController;
+use App\Http\Controllers\Api\PaymentsApiController;
 use App\Http\Controllers\Api\ThemesApiController;
 use App\Http\Controllers\Api\VoucherApiController;
 use Illuminate\Http\Request;
@@ -18,3 +19,5 @@ Route::put('voucher_api/{id_event}/update_status',[VoucherApiController::class,'
 
 Route::apiResource('themes_api',ThemesApiController::class);
 Route::get('themes_api/{id_event}/list',[ThemesApiController::class,'list']);
+
+Route::apiResource('payments_api',PaymentsApiController::class);

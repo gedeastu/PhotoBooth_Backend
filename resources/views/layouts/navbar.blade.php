@@ -2,21 +2,14 @@
     id="layout-navbar" style="padding: 1.3rem; height: 15%;">
     <div class="navbar-nav-right" id="navbar-collapse" style="display: flex; flex-direction: column; justify-content: space-evenly; height: 100%;">
         <div class="d-flex align-items-center">
-            <!-- Search -->
             <div class="align-items-center">
                 <div class="nav-item navbar-search-wrapper mb-0 d-flex align-items-center gap-3">
-                    {{-- <a class="nav-item nav-link search-toggler d-flex align-items-center px-0" href="javascript:void(0);">
-                        <i class="ti ti-search ti-md me-2 me-lg-4 ti-lg"></i>
-                        <span class="d-none d-md-inline-block text-muted fw-normal">Search (Ctrl+/)</span>
-                    </a> --}}
                     <img src="{{app_config('app_logo')}}" alt="">
                     <span style="font-size: 1.3rem;" class="fw-bold">Management System Boothfinity</span>
                 </div>
             </div>
-            <!-- /Search -->
 
-            <ul class="navbar-nav flex-row align-items-center ms-auto">
-                <!-- Language -->
+            <ul class="d-flex align-items-center ms-auto list-unstyled">
                 <li class="nav-item dropdown-language dropdown">
                     <a class="nav-link btn btn-text-secondary btn-icon rounded-pill dropdown-toggle hide-arrow"
                         href="javascript:void(0);" data-bs-toggle="dropdown">
@@ -49,9 +42,9 @@
                         </li>
                     </ul>
                 </li>
-                <!--/ Language -->
 
-                <!-- Quick links  -->
+
+
                 <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown">
                     <a class="nav-link btn btn-text-secondary btn-icon rounded-pill btn-icon dropdown-toggle hide-arrow"
                         href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside"
@@ -136,9 +129,7 @@
                         </div>
                     </div>
                 </li>
-                <!-- Quick links -->
 
-                <!-- Notification -->
                 <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-3 me-xl-2">
                     <a class="nav-link btn btn-text-secondary btn-icon rounded-pill dropdown-toggle hide-arrow"
                         href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside"
@@ -366,10 +357,8 @@
                         </li>
                     </ul>
                 </li>
-                <!--/ Notification -->
 
-                <!-- User -->
-                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <li class="nav-item navbar-dropdown dropdown-user dropdown absolute">
                     <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);"
                         data-bs-toggle="dropdown">
                         <div class="avatar avatar-online">
@@ -388,7 +377,6 @@
                                     <div class="flex-grow-1">
                                         <h6 class="mb-0">{{ Auth::user()->name }}</h6>
                                         <small class="text-muted">{{ Auth::user()->email }}</small>
-                                        {{-- <small class="text-muted">Role</small> --}}
                                     </div>
                                 </div>
                             </a>
@@ -441,9 +429,9 @@
                         </li>
                     </ul>
                 </li>
-                <!--/ User -->
             </ul>
         </div>
+        
         <hr>
         <ul class="menu gap-5" style="margin: 0px; padding: 0px;">
                 <li class="menu-item {{ isActiveMenuItem('dashboard') }} btn">
@@ -464,10 +452,9 @@
                         <div data-i18n="Master Theme">Master Theme</div>
                     </a>
                 </li>
-            </ul>
+        </ul>
     </div>
 
-    <!-- Search Small Screens -->
     <div class="navbar-search-wrapper search-input-wrapper d-none">
         <input type="text" class="form-control search-input container-xxl border-0" placeholder="Search..."
             aria-label="Search..." />

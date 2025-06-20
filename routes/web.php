@@ -17,14 +17,16 @@ Route::get('/', function () {
     if(app_config('app_home') == 'Landing Page'){
         return view('welcome');
     }else{
-        return redirect()->route('dashboard');
+        return redirect()->route('login');
     }
 });
   
 Auth::routes();
 Route::group(['middleware' => ['auth']], function() {
     //dashboard
-    Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
+    Route::resource('dashboard',HomeController::class)->except('show');
+    Route::get('/dashboard/listDataPendapatanBulanan', [HomeController::class, 'listDataPendapatan'])->name('dashboard.listDataPendapatanBulanan');
+    Route::get('/dashboard/get-pendapat-and-pengguna', [HomeController::class, 'getChartData'])->name('dashboard.get-pendapat-and-pengguna');
 
     //users
     Route::get('/get-profile', [UserController::class, 'get_profile'])->name('profile.index');
