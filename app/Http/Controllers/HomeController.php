@@ -72,6 +72,7 @@ class HomeController extends Controller
         for ($i = 1; $i <= 12; $i++) {
             $data['monthlyAmounts'][] = isset($monthlyData[$i]) ? (int) $monthlyData[$i] : 0;
         }
+
         // dd($data['monthlyAmounts']);
         return view('dashboard',$data);
     }

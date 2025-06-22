@@ -121,7 +121,7 @@
                           </div>
                           <div class="text-white">
                             <div class="fw-medium" style="font-size: 1rem;">Total Seluruh Tenant</div>
-                            <div class="fw-bold" style="font-size: 2rem;">{{ $count }}</div>
+                            <div class="fw-bold" style="font-size: 2rem;">500</div>
                           </div>
                         </div>
                       </div>
