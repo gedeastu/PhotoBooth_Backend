@@ -56,7 +56,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/event_management/list',[EventManagementController::class,'list'])->name('event_management.list');
     Route::post('/event_management/{event_management}/update-status',[EventManagementController::class, 'update_status'])->name('event_management.update-status');
     Route::resource('event_management',EventManagementController::class);
-    Route::get('/event_management/detail/{id_event}', [EventManagementController::class, 'show'])->name('event_management.show');
+    Route::get('/event_management/{id_event}/detail', [EventManagementController::class, 'show'])->name('event_management.show');
+    Route::get('event_management/{id_event}/show_name_event',[EventManagementController::class, 'showNamaAcara'])->name('event_management.show-name-event');
+
 
     Route::get('/master-theme/list',[ThemesController::class,'list'])->name('master-theme.list');
     Route::post('/master-theme/{master_theme}/update-status',[ThemesController::class, 'update_status'])->name('master-theme.update-status');

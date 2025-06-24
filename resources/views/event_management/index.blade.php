@@ -169,7 +169,7 @@
         let modal = $('#modal-url');
         let showUrl = modal.find('input[id="url_photobooth"]');
         let gotoPage = modal.find('a[id="modal-go-to-page"]');
-
+        let eventName;
         function showURL(e) {
             let id = e.attr('data-id');
             let url = 'http://localhost:3000/event/' + id;
@@ -177,12 +177,64 @@
             showUrl.val(url);
             gotoPage.attr('href', url);
             gotoPage.attr('target', '_blank');
+
+            const routeShowNameEventBase = "{{ url('event_management') }}";
+            const routeShowNameEvent = `${routeShowNameEventBase}/${id}/show_name_event`;
+            console.log(routeShowNameEvent)
+            if (id_event) {
+                $.ajax({
+                    type: 'GET',
+                    url: routeShowNameEvent,
+                    success: function(response) {
+                        eventName = response.event_name;
+                        console.log(eventName)
+                    },
+                    error: function(err){
+                        console.error(err)
+                    }
+                });
+            }
         }
 
         function copyURL() {
-            showUrl.select();
-            console.log('is copied');
+            const urlInput = document.getElementById('url_photobooth');
+            const url = urlInput.value.trim();
+
+            const customMessage = `🎉 Terima kasih telah menggunakan *Aplikasi PhotoBooth* dari Techno Infinity.
+
+🔗 Link akses sesi Anda:
+${url}
+
+🛠️ Jika selama penggunaan terdapat kesalahan teknis, silakan hubungi kami melalui:
+📧 Email: info@technoinfinity.co.id  
+📞 Telepon: (022) 8750-5501  
+🏢 Alamat: Jl. Mars Sel. X No.19B, Manjahlega, Kec. Rancasari, Kota Bandung, Jawa Barat 40286
+
+🙏 Semoga acara *${eventName || 'Anda'}* berjalan sukses dan sesuai dengan harapan Anda.
+
+🌐 Nikmati juga layanan teknologi lainnya dari Techno Infinity di:  
+https://technoinfinity.co.id/layanan-techno-infinity/`;
+
+
+            navigator.clipboard.writeText(customMessage)
+            .then(() => {
+                console.log('Copied using Clipboard API');
+                alert('Link dan pesan berhasil disalin!');
+            })
+            .catch(err => {
+                console.error('Clipboard API failed, fallback to textarea method');
+                fallbackCopy(customMessage);
+            });
+        }
+
+        function fallbackCopy(text) {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
             document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            alert('Link dan pesan berhasil disalin!');
         }
 
         $('#modal-add').on('hide.bs.modal', function() {

@@ -75,37 +75,6 @@ class EventManagementController extends Controller
             ->make(true);
     }
 
-    // public function store(EventManagementRequest $request)
-    // {
-    //     try {
-    //         DB::beginTransaction();
-    //         if ($request->hasFile('tema_photobooth')) {
-    //             $filePath = $request->file('tema_photobooth')->store('themes', 'public');
-    //             $request->merge(['tema_photobooth' => $filePath]);
-    //         }
-
-    //         $event = EventManagement::create($request->all());
-    //         if ($event->kouta_voucher > 0) {
-    //             for ($i = 0; $i < $event->kouta_voucher; $i++) {
-    //                 $voucherCode = strtoupper(uniqid());
-    //                 Vouchers::create([
-    //                     'id_voucher' => (string) Str::uuid(),
-    //                     'kode_voucher' => $voucherCode,
-    //                     'id_event' => $event->id_event, 
-    //                     'nama_event' => $event->nama_event,
-    //                     'status' => true,
-    //                 ]);
-    //             }
-    //         }
-
-    //         DB::commit();
-    //         return Response::success(null, 'Data successfully created!');
-    //     } catch (\Throwable $th) {
-    //         DB::rollBack();
-    //         return Response::errorCatch($th);
-    //     }
-    // }
-
     public function store(EventManagementRequest $request){
         try {
             DB::beginTransaction();
@@ -215,7 +184,14 @@ class EventManagementController extends Controller
         $data['voucherBelumTerpakai']= $data['event']->voucher->where('status_voucher',1)->count();
         $totalVouchers = $data['event']->where('id_event', $id_event)->sum('kouta_voucher');
         $data['percentageUsed'] = $totalVouchers > 0 ? ($data['voucherTerpakai'] / $totalVouchers) * 100 : 0;
-        // dd($data['percentageUsed']);
         return view('event_management.detail', $data);
+    }
+
+    public function showNamaAcara($id_event){
+        $event = EventManagement::find($id_event);
+        $eventName = $event ? $event->nama_event : 'Acara Anda';
+        return response()->json([
+            'event_name'=>$eventName
+        ]);
     }
 }
