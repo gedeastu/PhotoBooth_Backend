@@ -219,7 +219,6 @@ https://technoinfinity.co.id/layanan-techno-infinity/`;
             navigator.clipboard.writeText(customMessage)
             .then(() => {
                 console.log('Copied using Clipboard API');
-                alert('Link dan pesan berhasil disalin!');
             })
             .catch(err => {
                 console.error('Clipboard API failed, fallback to textarea method');
@@ -234,7 +233,6 @@ https://technoinfinity.co.id/layanan-techno-infinity/`;
             tempTextArea.select();
             document.execCommand('copy');
             document.body.removeChild(tempTextArea);
-            alert('Link dan pesan berhasil disalin!');
         }
 
         $('#modal-add').on('hide.bs.modal', function() {
