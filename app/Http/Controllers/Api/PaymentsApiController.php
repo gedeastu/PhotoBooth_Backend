@@ -15,9 +15,8 @@ class PaymentsApiController extends Controller
      */
     public function index(){
         try {
-            $events = Payments::all();
-            return new PaymentsCollection(true, 'Data retrieved successfully!', $events);
-
+            $payments = Payments::all();
+            return new PaymentsCollection(true, 'Data Payments retrieved successfully!', $payments);
         } catch (\Throwable $th) {
             return new PaymentsCollection(false, 'An error occurred while show the data.', null);
         }
@@ -31,9 +30,9 @@ class PaymentsApiController extends Controller
         try {
             $validated = $request->validated();
 
-            Payments::updateOrCreate($validated);
-    
-            return new PaymentsCollection(true,'Payment is Successfully',null);
+            $payments = Payments::create($validated);
+            
+            return new PaymentsCollection(true,'Payment is Successfully Stored',$payments);
         } catch (\Throwable $th) {
             return new PaymentsCollection(false,  $th, null);
         }

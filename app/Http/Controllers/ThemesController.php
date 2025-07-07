@@ -112,7 +112,7 @@ class ThemesController extends Controller
             'mode_page_theme' => $request->file('mode_page_theme'),
             'layout_page_theme'=> $request->file('layout_page_theme'),
             'take_page_theme'=> $request->file('take_page_theme'),
-            'sticker_page_theme'=> $request->file('sticker_page_theme'),
+            'preview_page_theme'=> $request->file('preview_page_theme'),
             'send_page_theme'=> $request->file('send_page_theme'),
             'finish_page_theme'=> $request->file('finish_page_theme')
         ];
@@ -157,7 +157,7 @@ class ThemesController extends Controller
             'mode_page_theme' => $request->file('mode_page_theme'),
             'layout_page_theme'=> $request->file('layout_page_theme'),
             'take_page_theme'=> $request->file('take_page_theme'),
-            'sticker_page_theme'=> $request->file('sticker_page_theme'),
+            'preview_page_theme'=> $request->file('preview_page_theme'),
             'send_page_theme'=> $request->file('send_page_theme'),
             'finish_page_theme'=> $request->file('finish_page_theme')
         ];

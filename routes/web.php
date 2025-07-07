@@ -58,6 +58,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('event_management',EventManagementController::class);
     Route::get('/event_management/{id_event}/detail', [EventManagementController::class, 'show'])->name('event_management.show');
     Route::get('event_management/{id_event}/show_name_event',[EventManagementController::class, 'showNamaAcara'])->name('event_management.show-name-event');
+    Route::get('/event_management/{id_event}/payments_by_id_event', [EventManagementController::class, 'getPaymentsByIdEvent'])->name('event.payments-byId');
 
 
     Route::get('/master-theme/list',[ThemesController::class,'list'])->name('master-theme.list');

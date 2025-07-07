@@ -98,10 +98,9 @@
                             <div class="invalid-feedback"></div>
                         </div>
 
-                        <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        {{-- <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
                                 <img  alt="preview_mode_page_theme" id="preview_mode_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'mode_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'mode_page_theme')->first()->image):asset('assets/img/pages/Mode.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[3]->image) ? asset( $images[3]->image) : '#'}}" alt="preview_mode_page_theme" id="preview_mode_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Mode Page</span>
@@ -110,7 +109,7 @@
                             <input type="file" id="mode_page_theme" name="mode_page_theme" class="form-control input-tema"
                                 placeholder="Pilih Gambar untuk Tema pada Mode Page" accept="image/*" />
                             <div class="invalid-feedback"></div>
-                        </div>
+                        </div> --}}
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
@@ -142,22 +141,21 @@
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                                <img  alt="preview_sticker_page_theme" id="preview_sticker_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'sticker_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'sticker_page_theme')->first()->image):asset('assets/img/pages/Preview.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[6]->image) ? asset( $images[6]->image) : '#'}}" alt="preview_sticker_page_theme" id="preview_sticker_page_theme"> --}}
+                                <img  alt="preview_preview_page_theme" id="preview_preview_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'preview_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'preview_page_theme')->first()->image):asset('assets/img/pages/Preview.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                {{-- <img src="{{ isset($images[6]->image) ? asset( $images[6]->image) : '#'}}" alt="preview_preview_page_theme" id="preview_preview_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
-                                <span>Sticker Page</span>
+                                <span>Preview Page</span>
                                 <i class="tf-icons ti ti-info-circle"></i>
                             </label>
-                            <input type="file" id="sticker_page_theme" name="sticker_page_theme" class="form-control input-tema"
+                            <input type="file" id="preview_page_theme" name="preview_page_theme" class="form-control input-tema"
                                 placeholder="Pilih Gambar untuk Tema pada Payment Page" accept="image/*" />
                             <div class="invalid-feedback"></div>
                         </div>
 
-                        <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                        {{-- <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
                                 <img  alt="preview_send_page_theme" id="preview_send_page_theme" src="{{ isset($imagesTheme?->where('nama_page', 'send_page_theme')->first()->image) ? asset( $imagesTheme->where('nama_page', 'send_page_theme')->first()->image):asset('assets/img/pages/Send.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                {{-- <img src="{{ isset($images[7]->image) ? asset( $images[7]->image) : '#'}}" alt="preview_send_page_theme" id="preview_send_page_theme"> --}}
                             </div>
                             <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                                 <span>Send Page</span>
@@ -166,7 +164,7 @@
                             <input type="file" id="send_page_theme" name="send_page_theme" class="form-control input-tema"
                                 placeholder="Pilih Gambar untuk Tema pada Mode Page" accept="image/*" />
                             <div class="invalid-feedback"></div>
-                        </div>
+                        </div> --}}
 
                         <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                             <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">

@@ -150,7 +150,7 @@
                     return "{{asset('assets/img/pages/Layout.png')}}";
                 case "take page theme":
                     return "{{asset('assets/img/pages/Take.png')}}";
-                case "sticker page theme":
+                case "preview page theme":
                     return "{{asset('assets/img/pages/Preview.png')}}";
                 case "finish page theme":
                     return "{{asset('assets/img/pages/Finish.png')}}";
@@ -184,7 +184,7 @@
                             "payment page theme",
                             "layout page theme",
                             "take page theme",
-                            "sticker page theme",
+                            "preview page theme",
                             "finish page theme"
                         ];
 

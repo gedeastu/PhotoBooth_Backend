@@ -20,6 +20,12 @@ class Payments extends Model
         'amount',
         'transaction_type',
         'pay_at',
+        'id_event',
         'status_payment',
     ];
+
+    public function events()
+    {
+        return $this->belongsTo(EventManagement::class, 'id_event', 'id_event');
+    }
 }

@@ -31,6 +31,7 @@ class PaymentRequest extends FormRequest
             'amount'            => 'required|integer',
             'transaction_type'  => 'nullable|string',
             'pay_at'            => 'nullable|date',
+            'id_event' => ['nullable', 'exists:events,id_event'],
             'status_payment'    => 'boolean',
         ];
 

@@ -67,7 +67,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {{-- Diisi oleh DataTables --}}
+                        {{-- Diisi oleh DataTable --}}
                         </tbody>
                     </table>
                 </div>

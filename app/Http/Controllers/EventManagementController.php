@@ -4,15 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EventManagementRequest;
 use App\Models\EventManagement;
+use App\Models\Payments;
 use App\Models\Themes;
 use App\Models\Vouchers;
+use App\Services\FirestoreService;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\Response;
 use Exception;
 use Str;
+use Yajra\DataTables\DataTables;
 
 class EventManagementController extends Controller
 {
+    protected FirestoreService $firestore;
+
+    public function __construct(FirestoreService $firestore)
+    {
+        $this->firestore = $firestore;
+        $this->middleware('auth');
+    }
     public function index()
     {
         $data['themes'] = Themes::all()->where('status_theme',1);
@@ -176,8 +186,93 @@ class EventManagementController extends Controller
         }
     }
 
+    public function getTotalPenggunaFromFirestore($id_event)
+    {
+        $documents = $this->firestore->getDocuments('photo_session');
+        
+        $count = 0;
+        foreach ($documents as $doc) {
+            $data = $doc->data();
+            if (
+                ($data['event_id'] ?? null) === $id_event &&
+                in_array($data['statusPayment'] ?? '', ['settlement', 'success with voucher'])
+            ) {
+                $count++;
+            }
+        }
+        return $count;
+    }
+
+    public function getTotalPendapatanFromFirestore($id_event)
+    {
+        $documents = $this->firestore->getDocuments('photo_session');
+
+        $total = 0;
+        foreach ($documents as $doc) {
+            $data = $doc->data();
+            if (
+                ($data['event_id'] ?? null) === $id_event &&
+                in_array($data['statusPayment'] ?? '', ['settlement', 'success with voucher'])
+            ) {
+                $total += (int) ($data['amount'] ?? 0);
+            }
+        }
+        return $total;
+    }
+
     public function show($id_event)
     {
+        $data['information'] = [
+            [
+                'nama_page'=>'Start Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Start.png'
+            ],
+            [
+                'nama_page'=>'Guide Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Guide.png'
+            ],
+            [
+                'nama_page'=>'Payment Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Payment.png'
+            ],
+            [
+                'nama_page'=>'Mode Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Mode.png'
+            ],
+            [
+                'nama_page'=>'Layout Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Layout.png'
+            ],
+            [
+                'nama_page'=>'Take Photo Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Take.png'
+            ],
+            [
+                'nama_page'=>'Preview Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Preview.png'
+            ],
+            [
+                'nama_page'=>'Send Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Send.png'
+            ],
+            [
+                'nama_page'=>'Finish Page',
+                'description'=>'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                'image'=>'/assets/img/pages/Finish.png'
+            ],
+        ];
+        $data['id_event'] = $id_event;
+        $data['totalPengguna'] = $this->getTotalPenggunaFromFirestore($id_event);
+        $data['totalPendapatan'] = $this->getTotalPendapatanFromFirestore($id_event);
+        $data['payments'] = Payments::where('id_event', $id_event)->get();
         $data['event'] = EventManagement::with(['themes','voucher'])->findOrFail($id_event);
         $data['themes'] = Themes::with('imagesTheme')->where('status_theme',1)->get();
         $data['voucherTerpakai']= $data['event']->voucher->where('status_voucher',0)->count();
@@ -185,6 +280,21 @@ class EventManagementController extends Controller
         $totalVouchers = $data['event']->where('id_event', $id_event)->sum('kouta_voucher');
         $data['percentageUsed'] = $totalVouchers > 0 ? ($data['voucherTerpakai'] / $totalVouchers) * 100 : 0;
         return view('event_management.detail', $data);
+    }
+
+    public function getPaymentsByIdEvent($id_event)
+    {
+        $payments = Payments::where('id_event', $id_event);
+
+        return datatables()::of($payments)
+            ->addIndexColumn()
+            ->editColumn('amount', function ($payment) {
+                return number_format($payment->amount, 0, ',', '.');
+            })
+            ->editColumn('pay_at', function ($payment) {
+                return $payment->pay_at;
+            })
+            ->make(true);
     }
 
     public function showNamaAcara($id_event){

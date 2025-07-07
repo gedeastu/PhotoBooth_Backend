@@ -59,6 +59,7 @@ class HomeController extends Controller
         }
 
         $data['count'] = count($data['sessions']);
+        // dd($data['count']);
 
         $monthlyData = DB::table('payments')
         ->selectRaw('MONTH(pay_at) as month, SUM(amount) as total')
@@ -72,7 +73,7 @@ class HomeController extends Controller
         for ($i = 1; $i <= 12; $i++) {
             $data['monthlyAmounts'][] = isset($monthlyData[$i]) ? (int) $monthlyData[$i] : 0;
         }
-
+        
         // dd($data['monthlyAmounts']);
         return view('dashboard',$data);
     }
@@ -86,7 +87,7 @@ class HomeController extends Controller
                 $docData = $doc->data();
 
                 if (
-                    isset($docData['amount']) && is_numeric($docData['amount']) &&
+                    isset($docData['amount']) && is_numeric($docData['amount']) && $docData['statusPayment'] === 'settlement' &&
                     isset($docData['pay_with_money_at'])
                 ) {
                     $payDate = $docData['pay_with_money_at'];
@@ -111,11 +112,17 @@ class HomeController extends Controller
             ->editColumn('amount', function ($row) {
                 return 'Rp ' . number_format($row['amount'], 0, ',', '.');
             })
+            ->editColumn('pay_at', function ($row) {
+                if ($row['pay_with_money_at'] != null) {
+                    return '<span>'.$row['pay_with_money_at'].'</span>';
+                } else {
+                    return '<span>-</span>';
+                }
+            }) 
             ->make(true);
     }
 
-    public function getChartData(Request $request)
-    {
+    public function getChartData(Request $request){
         $year = $request->get('year', now()->year);
 
         $documents = $this->firestore->getDocuments('photo_session');

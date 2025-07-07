@@ -83,7 +83,7 @@
                             </div>
                             <span class="info-label">:</span>
                         </div>
-                        <span class="col-7">Pertamina</span>
+                        <span class="col-7">12-07-2025</span>
                     </div>
                     <div class="row col-12 mb-4">
                         <div class="flex-shrink col-5 d-flex justify-content-between">
@@ -123,7 +123,7 @@
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table border">
+                    <table class="table border" id="payments-table">
                         <thead class="table-light">
                             <tr>
                                 <th width="5%">NO</th>
@@ -132,14 +132,6 @@
                                 <th width="20%">WAKTU & TANGGAL</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>A1122</td>
-                                <td>60.000</td>
-                                <td>18/02/2025 13:45</td>
-                            </tr>
-                        </tbody>
                     </table>
                 </div>
             </div>
@@ -162,7 +154,7 @@
                                 </div>
                                 <h6 class="mb-0">Total Penggunaan</h6>
                             </div>
-                            <h4 class="fw-bold mb-0">100</h4>
+                            <h4 class="fw-bold mb-0">{{$totalPengguna}}</h4>
                         </div>
                         <div class="col-6 d-flex flex-column">
                             <div class="d-flex flex-row gap-1 align-items-center mb-4">
@@ -171,7 +163,7 @@
                                 </div>
                                 <h6 class="mb-0">Total Pendapatan</h6>
                             </div>
-                            <h4 class="fw-bold mb-0">Rp1.000.000</h4>
+                            <h4 class="fw-bold mb-0">{{$totalPendapatan}}</h4>
                         </div>
                     </div>
                 </div>
@@ -253,10 +245,11 @@
             <div class="card-body">
                 <h5 class="fw-semibold">Informasi Tema</h5>
                 
-                @if($event->id_theme)
+                {{-- @if($event->id_theme) --}}
                 <div class="mb-3 mt-4">
                     <label for="nama_tema" class="form-label">Nama Tema</label>
-                    <input type="text" class="form-control" id="nama_tema" placeholder="Isi Data" value="{{$event->themes->nama_theme}}" disabled>
+                    <input type="text" class="form-control" id="nama_tema" placeholder="Isi Data" value="{{$event->themes->nama_theme
+                    ?? 'Default Theme'}}" disabled>
                 </div>
 
                 <hr class="my-5"> 
@@ -264,22 +257,28 @@
                 <div class="d-flex justify-content-between align-items-center mt-4">
                     <div class="d-flex gap-2">
                         <i class="tf-icons ti ti-info-circle"></i>
-                        <div>Sesuaikan tema baru dengan struktur halaman yang telah disediakan</div>
+                        <span>Sesuaikan tema baru dengan struktur halaman yang telah disediakan</span>
                     </div>
-                    <div class="d-flex gap-4 align-items-center">
-                        <button class="btn btn-primary">
-                            Theme Information
-                        </button>
-                        <a href="{{ route('master-theme.edit', $event->themes) }}" class='cursor-pointer mx-1 text-warning  w-2'>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-primary btn-icon d-flex flex-row gap-2 text-white" style="width: max-content; padding-left: 0.5rem; padding-right: 0.5rem;" data-bs-toggle="modal" data-bs-target="#modal-info"><i class="tf-icons ti ti-info-circle"></i><span>Theme Information</span></button>
+                        @if ($event->themes)
+                        <a href="{{ $event->themes ? route('master-theme.edit', $event->themes) : route('master-theme.create') }}" class='cursor-pointer text-warning w-2'>
                             <i class='tf-icons ti ti-edit' ></i>
                         </a>
+                        @endif
                     </div>
                 </div>
 
                 <div class="border col rounded mt-5 d-flex flex-row" style="overflow-x: scroll;">
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_start_page_theme" id="preview_start_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'start_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'start_page_theme')->first()->image):asset('assets/img/pages/Start.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            <img
+                            alt="preview_start_page_theme"
+                            id="preview_start_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'start_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Start.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                             {{-- <img src="{{ isset($images[0]->image) ? asset( $images[0]->image) : '#'}}" style="object-fit: contain;"> --}}
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
@@ -291,7 +290,13 @@
 
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_guide_page_theme" id="preview_guide_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'guide_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'guide_page_theme')->first()->image):asset('assets/img/pages/Guide.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            <img
+                            alt="preview_guide_page_theme"
+                            id="preview_guide_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'guide_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Guide.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                             <span>Guide Page</span>
@@ -302,7 +307,13 @@
 
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_payment_page_theme" id="preview_payment_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'payment_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'payment_page_theme')->first()->image):asset('assets/img/pages/Payment.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            <img
+                            alt="preview_payment_page_theme"
+                            id="preview_payment_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'payment_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Payment.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                             {{-- <img src="{{ isset($images[2]->image) ? asset( $images[2]->image) : '#'}}" alt="preview_payment_page_theme" id="preview_payment_page_theme"> --}}
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
@@ -312,22 +323,31 @@
                         <div class="invalid-feedback"></div>
                     </div>
 
-                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                    {{-- <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 mx-auto overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_mode_page_theme" id="preview_mode_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'mode_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'mode_page_theme')->first()->image):asset('assets/img/pages/Mode.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                            {{-- <img src="{{ isset($images[3]->image) ? asset( $images[3]->image) : '#'}}" alt="preview_mode_page_theme" id="preview_mode_page_theme"> --}}
+                            <img
+                            alt="preview_mode_page_theme"
+                            id="preview_mode_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'mode_page_theme')->first()?->image) ? asset($image)
+                                    : asset('assets/img/pages/Mode.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                             <span>Mode Page</span>
                             <i class="tf-icons ti ti-info-circle"></i>
                         </label>
                         <div class="invalid-feedback"></div>
-                    </div>
+                    </div> --}}
 
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                            {{-- <img src="{{ isset($images[4]->image) ? asset( $images[4]->image) : '#'}}" alt="preview_layout_page_theme" id="preview_layout_page_theme"> --}}
-                            <img  alt="preview_layout_page_theme" id="preview_layout_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'layout_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'layout_page_theme')->first()->image):asset('assets/img/pages/Layout.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            <img
+                            alt="preview_layout_page_theme"
+                            id="preview_layout_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'layout_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Layout.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                             <span>Layout Page</span>
@@ -338,7 +358,13 @@
 
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_take_page_theme" id="preview_take_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'take_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'take_page_theme')->first()->image):asset('assets/img/pages/Take.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            <img
+                            alt="preview_take_page_theme"
+                            id="preview_take_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'take_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Take.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                             {{-- <img src="{{ isset($images[5]->image) ? asset( $images[5]->image) : '#'}}" alt="preview_take_page_theme" id="preview_take_page_theme"> --}}
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
@@ -350,32 +376,48 @@
 
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_sticker_page_theme" id="preview_sticker_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'sticker_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'sticker_page_theme')->first()->image):asset('assets/img/pages/Preview.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                            {{-- <img src="{{ isset($images[6]->image) ? asset( $images[6]->image) : '#'}}" alt="preview_sticker_page_theme" id="preview_sticker_page_theme"> --}}
+                            <img
+                            alt="preview_preview_page_theme"
+                            id="preview_preview_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'preview_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Preview.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                            {{-- <img src="{{ isset($images[6]->image) ? asset( $images[6]->image) : '#'}}" alt="preview_preview_page_theme" id="preview_preview_page_theme"> --}}
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
-                            <span>Sticker Page</span>
+                            <span>Preview Page</span>
                             <i class="tf-icons ti ti-info-circle"></i>
                         </label>
                         <div class="invalid-feedback"></div>
                     </div>
 
-                    <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
+                    {{-- <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
-                            <img  alt="preview_send_page_theme" id="preview_send_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'send_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'send_page_theme')->first()->image):asset('assets/img/pages/Send.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
-                            {{-- <img src="{{ isset($images[7]->image) ? asset( $images[7]->image) : '#'}}" alt="preview_send_page_theme" id="preview_send_page_theme"> --}}
+                            <img
+                            alt="preview_send_page_theme"
+                            id="preview_send_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'send_page_theme')->first()?->image)? asset($image)
+                                    : asset('assets/img/pages/Send.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                             <span>Send Page</span>
                             <i class="tf-icons ti ti-info-circle"></i>
                         </label>
                         <div class="invalid-feedback"></div>
-                    </div>
+                    </div> --}}
 
                     <div class="mb-3 form-group border rounded p-5" style="margin:1rem; width: 40%;">
                         <div class="border border-danger mb-3 overflow-hidden" style="height: 15rem; width: 10rem;">
                             {{-- <img src="{{ isset($images[8]->image) ? asset( $images[8]->image) : '#'}}" alt="preview_finish_page_theme" id="preview_finish_page_theme"> --}}
-                            <img  alt="preview_finish_page_theme" id="preview_finish_page_theme" src="{{ isset($event->themes->imagesTheme?->where('nama_page', 'finish_page_theme')->first()->image) ? asset( $event->themes->imagesTheme->where('nama_page', 'finish_page_theme')->first()->image):asset('assets/img/pages/Finish.png') }}" style="width: 100%; height: 100%; object-fit: contain;">
+                            <img
+                            alt="preview_finish_page_theme"
+                            id="preview_finish_page_theme"
+                            src="{{ ($image = collect(optional($event->themes)->imagesTheme)->where('nama_page', 'finish_page_theme')->first()?->image)
+                                    ? asset($image)
+                                    : asset('assets/img/pages/Finish.png') }}"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                         </div>
                         <label class="form-label text-center mx-auto d-flex justify-content-center gap-1">
                             <span>Finish Page</span>
@@ -384,30 +426,56 @@
                         <div class="invalid-feedback"></div>
                     </div>
                 </div> 
-                @else  
+                {{-- @else  
                 <div class="gap-2" style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
                     <span class="">Tidak ada Tema, Ingin membuat tema?</span>
                     <div class="text-end" style="width: 7rem; display: flex; flex-direction: row;">
                         <a class="btn btn-primary btn-icon d-flex flex-row gap-2 text-white" href="{{ route('master-theme.create') }}" style="width: 100%;" ><i class="tf-icons ti ti-plus"></i><span>Theme</span></a>
                     </div>
                 </div>
-                @endif
+                @endif --}}
             </div>
         </div>
     </div>
 
 
     <!-- Modals -->
-    {{-- @include('event_management.modal') --}}
+    @include('master-theme.modal')
 @endsection
 
 @section('page-js')
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        $(document).ready(function() {
             const percentage = {{ intval($percentageUsed) }};
-            updateProgressCircle(percentage); // Set initial value to 82%
-        });
+            updateProgressCircle(percentage);
+            $('#payments-table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route("event.payments-byId", $id_event) }}',
+                columns: [
+                    {
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,     
+                        searchable: false  
+                    },
+                    {
+                        data: 'order_id',
+                        name: 'order_id'
+                    },
+                    {
+                        data: 'amount',
+                        name: 'amount'
+                    },
+                    {
+                        data: 'pay_at',
+                        name: 'pay_at'
+                    },
+                ],
+            });
+        })
 
+        
         function updateProgressCircle(percentage) {
             // Calculate the stroke-dasharray value
             const circumference = 2 * Math.PI * 15.9155; // Based on your circle radius
